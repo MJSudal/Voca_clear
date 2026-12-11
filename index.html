@@ -779,6 +779,7 @@
                             출제 문항 수
                             <input id="test-count" type="number" min="1" value="20">
                         </label>
+                        <button class="print" id="shuffle-test">🔀 문제 다시 섞기</button>
                         <button class="print" id="print-test" onclick="window.print()">객관식 시험지 인쇄</button>
                     </div>
                 </div>
@@ -959,10 +960,7 @@
     function createTest() {
         const pool = mixed(testPool());
         const v = Math.max(1, Number($('#test-count').value) || 1);
-        testWords = pool.slice(0, Math.min(v, pool.length));
-        if (testMode === 'writing') {
-            testWords.sort((a, b) => a.id - b.id); // 주관식/시험지는 DAY 및 번호 순서대로 정렬
-        }
+        testWords = pool.slice(0, Math.min(v, pool.length)); // 객관식·주관식 모두 랜덤 순서로 출제
         graded = {};
         mcAnswers = {};
         mcChoices = {};
@@ -1187,6 +1185,7 @@
     };
     
     $('#test-count').oninput = () => { if (mode === 'test') createTest(); };
+    $('#shuffle-test').onclick = () => createTest();
     $('#test-source').onchange = e => { testSource = e.target.value; syncTestSettings(); };
     
     document.querySelectorAll('[data-test-mode]').forEach(b => b.onclick = () => {
