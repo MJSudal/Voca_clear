@@ -1,0 +1,1358 @@
+<!doctype html>
+<html lang="ko">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width,initial-scale=1">
+    <title>비상 보카픽 중등 수능 실력 | VOCA LAB</title>
+    <link href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard/dist/web/static/pretendard.css" rel="stylesheet">
+    <style>
+    [hidden] { display:none !important; }
+
+    :root {
+        --ink: #1c2621;
+        --cream: #f4fbf9;
+        --paper: #ffffff;
+        --brand-red: #35c0a8; /* 청록색/민트색 메인 */
+        --brand-blue: #16655c; /* 짙은 청록색 (포인트) */
+        --brand-yellow: #a3e8d9; /* 연한 민트색 */
+        --line: #d1ebe5;
+        --muted: #5b756c;
+    }
+
+    * { box-sizing:border-box; font-family: 'Pretendard', sans-serif; }
+
+    body {
+        margin: 0;
+        color: var(--ink);
+        background: var(--cream);
+    }
+
+    button, input, select, textarea { font:inherit; }
+
+    .hero {
+        padding: 30px max(5vw, 20px) 35px;
+        color: #fff;
+        background: var(--brand-red);
+        border-bottom: 6px solid var(--brand-yellow);
+    }
+
+    .brand {
+        display: flex;
+        align-items: center;
+        gap: 12px;
+        margin-bottom: 25px;
+    }
+
+    .mark {
+        display: grid;
+        place-items: center;
+        width: 42px;
+        height: 42px;
+        color: var(--paper);
+        background: var(--brand-blue);
+        border-radius: 6px;
+        font-weight: 900;
+        font-size: 20px;
+    }
+
+    .brand strong, .brand small { display:block; }
+    .brand strong { font-weight: 800; letter-spacing: 0.02em; font-size: 18px; color: #ffffff;}
+    .brand small { margin-top: 4px; color: #e1f7f2; font-size: 12px; font-weight: 500; }
+
+    .eyebrow {
+        margin: 0 0 10px;
+        color: #fff;
+        font-size: 14px;
+        font-weight: 700;
+        letter-spacing: 0.05em;
+    }
+
+    .hero h1 {
+        margin: 0;
+        font-size: clamp(34px, 5vw, 55px);
+        font-weight: 900;
+        line-height: 1.1;
+        letter-spacing: -0.02em;
+        color: var(--brand-blue);
+    }
+
+    .hero h1 em { color: #ffffff; font-style: normal; }
+
+    .hero p:last-child {
+        margin: 15px 0 0;
+        color: #e1f7f2;
+        font-size: 15px;
+        font-weight: 500;
+    }
+
+    .tabs {
+        position: sticky;
+        top: 0;
+        z-index: 10;
+        display: flex;
+        padding: 0 max(5vw, 20px);
+        background: white;
+        border-bottom: 1px solid var(--line);
+        box-shadow: 0 4px 10px rgba(0,0,0,0.03);
+    }
+
+    .tabs button {
+        min-height: 60px;
+        padding: 0 22px;
+        background: none;
+        border: 0;
+        border-bottom: 3px solid transparent;
+        font-weight: 800;
+        font-size: 16px;
+        color: var(--muted);
+        transition: all 0.2s;
+        cursor: pointer;
+    }
+
+    .tabs button:hover { color: var(--brand-blue); }
+    .tabs button.active { border-color: var(--brand-blue); color: var(--brand-blue); }
+
+    .tabs button small {
+        margin-left: 7px;
+        color: var(--muted);
+        font-size: 12px;
+        font-weight: 700;
+    }
+
+    .layout {
+        display: flex;
+        align-items: flex-start;
+        gap: 30px;
+        max-width: 1300px;
+        margin: auto;
+        padding: 36px max(4vw, 18px);
+    }
+
+    .sidebar {
+        flex: 0 0 320px;
+        position: sticky;
+        top: 90px;
+    }
+
+    .content {
+        flex: 1;
+        min-width: 0;
+    }
+
+    .controls-box {
+        background: #fff;
+        border: 1px solid var(--line);
+        border-radius: 12px;
+        box-shadow: 0 10px 30px rgba(22, 101, 92, 0.05);
+        padding: 24px;
+    }
+
+    .control-head {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        margin-bottom: 16px;
+    }
+
+    .control-head h2 {
+        margin: 0;
+        font-size: 22px;
+        font-weight: 800;
+        letter-spacing: -0.03em;
+        color: var(--brand-blue);
+    }
+
+    .control-btns {
+        display: flex;
+        gap: 6px;
+    }
+
+    .check { 
+        background: var(--brand-blue); color: white; border: 1px solid var(--brand-blue); 
+        font-weight: 700; border-radius: 6px; padding: 6px 12px; font-size: 13px; cursor: pointer;
+    }
+    .check:hover { background: #0e4841; }
+    
+    .check.outline {
+        background: #fff; color: var(--brand-blue);
+    }
+    .check.outline:hover { background: #f0fafa; }
+
+    .selection-summary {
+        padding: 12px;
+        color: var(--muted);
+        background: #f0fafa;
+        border-radius: 8px;
+        font-size: 13px;
+        font-weight: 600;
+        margin-bottom: 20px;
+        text-align: center;
+    }
+    .selection-summary strong { color: var(--brand-blue); font-size: 14px;}
+    .selection-summary span { display: block; margin-top: 4px; font-size: 12px; font-weight: 500;}
+
+    .days {
+        display: grid;
+        grid-template-columns: repeat(5, 1fr);
+        gap: 6px;
+        max-height: 50vh;
+        overflow-y: auto;
+        padding-right: 5px;
+    }
+    
+    .days::-webkit-scrollbar { width: 6px; }
+    .days::-webkit-scrollbar-track { background: #f1f1f1; border-radius: 4px;}
+    .days::-webkit-scrollbar-thumb { background: #d1ebe5; border-radius: 4px;}
+    .days::-webkit-scrollbar-thumb:hover { background: #a5cec6; }
+
+    .days button {
+        padding: 10px 2px;
+        border: 1px solid var(--line);
+        border-radius: 6px;
+        background: #fcfdfe;
+        font-size: 15px;
+        font-weight: 800;
+        color: var(--ink);
+        transition: all 0.2s;
+        cursor: pointer;
+    }
+
+    .days button:hover { background: #f0fafa; }
+
+    .days button small {
+        display: block;
+        color: #8fa69f;
+        font-size: 9px;
+        font-weight: 700;
+        margin-bottom: 2px;
+    }
+
+    .days button.on {
+        color: #fff;
+        background: var(--brand-blue);
+        border-color: var(--brand-blue);
+        box-shadow: inset 0 -3px rgba(0,0,0,0.2);
+    }
+    .days button.on small { color: rgba(255,255,255,0.7); }
+
+    .cards { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+
+    .card {
+        display: grid;
+        grid-template-columns: 34px 1fr;
+        gap: 14px;
+        min-height: 140px;
+        padding: 24px;
+        background: var(--paper);
+        border: 1px solid var(--line);
+        border-radius: 12px;
+        box-shadow: 0 5px 18px rgba(22, 101, 92, 0.04);
+        position: relative;
+    }
+
+    .num { color: #a9beba; font-size: 15px; font-weight: 800; }
+
+    .meta { font-size: 11px; font-weight: 800; margin-bottom: 6px; }
+    .meta span {
+        display: inline-block;
+        margin-right: 6px;
+        padding: 4px 8px;
+        border-radius: 4px;
+        background: #e6f3f0;
+        color: var(--muted);
+    }
+    .meta .headword { background: #d0ebe5; color: var(--brand-blue); }
+    .meta .wrong-count { color: #cf4f4f; background: #fae6e6; }
+
+    .card h3 {
+        margin: 5px 0 14px;
+        font-size: 26px;
+        font-weight: 800;
+        color: var(--brand-blue);
+    }
+
+    .meaning {
+        padding: 0;
+        color: var(--muted);
+        background: none;
+        border: 0;
+        border-bottom: 1px dashed #b9d8d1;
+        text-align: left;
+        line-height: 1.6;
+        font-size: 15px;
+        font-weight: 600;
+        cursor: pointer;
+    }
+
+    .star {
+        position: absolute;
+        top: 20px;
+        right: 20px;
+        width: 34px;
+        height: 34px;
+        color: #d1ebe5;
+        background: none;
+        border: none;
+        font-size: 24px;
+        cursor: pointer;
+        transition: color 0.2s, transform 0.1s;
+    }
+    .star:hover { transform: scale(1.1); }
+    .star.on { color: var(--brand-red); }
+
+    .section-head { display:flex; justify-content:space-between; align-items:flex-end; margin-bottom:20px; flex-wrap:wrap; gap:10px;}
+    .section-head h2, .test-head h2 { margin: 0; font-size: 28px; font-weight: 800; letter-spacing: -0.02em; color: var(--brand-blue); }
+    .section-head small { color: var(--muted); font-size: 13px; font-weight: 500; display: block; margin-top: 6px;}
+
+    .search {
+        padding: 10px 14px;
+        border: 1px solid var(--line);
+        background: #fff;
+        border-radius: 8px;
+        font-size: 14px;
+        width: 240px;
+    }
+    .search:focus { outline: none; border-color: var(--brand-blue); box-shadow: 0 0 0 2px rgba(22, 101, 92, 0.1); }
+
+    .empty {
+        padding: 70px;
+        text-align: center;
+        background: #fff;
+        border: 1px dashed #b9d8d1;
+        border-radius: 12px;
+        color: var(--muted);
+        font-size: 15px;
+        font-weight: 600;
+        grid-column: 1 / -1;
+    }
+
+    .test-actions { display: flex; flex-wrap: wrap; gap: 10px; align-items: end; margin-top:10px; }
+    .test-actions label {
+        display: flex; flex-direction: column; gap: 6px;
+        color: var(--muted); font-size: 13px; font-weight: 700;
+    }
+    .test-actions button, .test-actions select, .test-actions input[type=number] {
+        min-height: 42px;
+        padding: 0 14px;
+        border: 1px solid var(--brand-blue);
+        border-radius: 8px;
+        background: #fff;
+        font-size: 14px;
+        font-weight: 600;
+        cursor: pointer;
+    }
+    .test-actions select { max-width: 200px; }
+    .test-actions button:disabled { cursor: not-allowed; opacity: 0.45; }
+    .test-actions .print { color: #fff; background: var(--brand-blue); font-weight: 800; border: none; }
+
+    .selected-count {
+        display: inline-block;
+        margin-top: 12px;
+        padding: 6px 12px;
+        color: var(--brand-blue);
+        background: #e6f3f0;
+        border-radius: 999px;
+        font-size: 13px;
+        font-weight: 800;
+    }
+
+    .memory-filters { display: flex; flex-wrap: wrap; gap: 8px; margin: 0 0 20px; }
+    .memory-filters button {
+        padding: 8px 14px;
+        color: var(--muted);
+        background: #fff;
+        border: 1px solid var(--line);
+        border-radius: 999px;
+        font-size: 13px;
+        font-weight: 800;
+        cursor: pointer;
+        transition: all 0.2s;
+    }
+    .memory-filters button:hover { background: #f0fafa; }
+    .memory-filters button.on { color: #fff; background: var(--brand-blue); border-color: var(--brand-blue); }
+    .memory-filters b {
+        margin-left: 6px;
+        padding: 2px 7px;
+        color: var(--brand-blue);
+        background: #d0ebe5;
+        border-radius: 9px;
+        font-size: 11px;
+    }
+
+    .memory-buttons { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 16px; }
+    .memory-buttons button {
+        padding: 6px 10px;
+        color: var(--muted);
+        background: #fff;
+        border: 1px solid var(--line);
+        border-radius: 6px;
+        font-size: 11px;
+        font-weight: 800;
+        transition: all 0.2s;
+        cursor: pointer;
+    }
+    .memory-buttons button:hover { border-color: #aaa; }
+    .memory-buttons .unknown { color: #b54a4a; background: #fff5f6; border-color: #fadce0; }
+    .memory-buttons .unsure { color: #b08110; background: #fffbef; border-color: #fceeb5; }
+    .memory-buttons .known { color: #1c7a6b; background: #effcf8; border-color: #bdebe0; }
+    
+    .memory-buttons .unknown.on { color: #fff; background: #b54a4a; border-color: #b54a4a; }
+    .memory-buttons .unsure.on { color: #3f310b; background: #f6c84c; border-color: #f6c84c; }
+    .memory-buttons .known.on { color: #fff; background: #269684; border-color: #269684; }
+
+    .test-subtabs {
+        display: grid;
+        grid-template-columns: 1fr 1fr 1fr;
+        gap: 10px;
+        max-width: 100%;
+        margin: 0 auto 25px;
+        padding: 6px;
+        background: #e3edea;
+        border-radius: 10px;
+    }
+    .test-subtabs button {
+        display: flex;
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 4px;
+        min-height: 64px;
+        padding: 12px 16px;
+        color: var(--muted);
+        background: transparent;
+        border: 1px solid transparent;
+        border-radius: 6px;
+        text-align: left;
+        cursor: pointer;
+    }
+    .test-subtabs button strong { font-size: 15px; font-weight: 800; color: var(--ink); }
+    .test-subtabs button span { font-size: 12px; font-weight: 600; }
+    .test-subtabs button.on {
+        color: var(--brand-blue);
+        background: #fff;
+        border-color: var(--line);
+        box-shadow: 0 4px 15px rgba(22, 101, 92, 0.08);
+    }
+    .test-subtabs button.on strong { color: var(--brand-blue); }
+
+    .progress-wrapper {
+        background: #d4e3df;
+        border-radius: 8px;
+        height: 10px;
+        margin: 15px 0 20px;
+        overflow: hidden;
+        width: 100%;
+    }
+    .progress-fill {
+        background: var(--brand-blue);
+        height: 100%;
+        width: 0%;
+        transition: width 0.3s ease;
+    }
+    .progress-text {
+        text-align: right;
+        font-size: 12px;
+        color: var(--muted);
+        margin-top: -12px;
+        margin-bottom: 20px;
+        font-weight: 800;
+    }
+
+    .mc-quiz { display: grid; gap: 14px; width: 100%; }
+    .mc-question {
+        display: grid;
+        grid-template-columns: 36px 1fr;
+        gap: 16px;
+        padding: 22px;
+        background: #fff;
+        border: 1px solid var(--line);
+        border-radius: 12px;
+        box-shadow: 0 5px 15px rgba(22, 101, 92, 0.04);
+    }
+    .mc-number {
+        display: grid; place-items: center;
+        width: 34px; height: 34px;
+        color: #fff; background: var(--brand-blue);
+        border-radius: 50%; font-size: 15px; font-weight: 800;
+    }
+    .mc-meta { color: var(--muted); font-size: 11px; font-weight: 800; }
+    .mc-question h3 { margin: 6px 0 16px; font-size: 26px; font-weight: 900; color: var(--brand-blue); }
+    .mc-options { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+    .mc-options button {
+        display: flex; align-items: flex-start; gap: 10px;
+        min-height: 48px; padding: 12px 14px;
+        color: var(--ink); background: #f7fbfb;
+        border: 1px solid var(--line); border-radius: 8px;
+        text-align: left; font-size: 14px; font-weight: 600; line-height: 1.4;
+        cursor: pointer; transition: all 0.2s;
+    }
+    .mc-options button:hover { background: #eef7f6; }
+    .mc-options button b {
+        display: grid; place-items: center; flex: none;
+        width: 22px; height: 22px; color: var(--brand-blue);
+        background: #d0ebe5; border-radius: 50%; font-size: 11px; font-weight: 800;
+    }
+    .mc-options button.correct { color: #fff; background: #269684; border-color: #269684; }
+    .mc-options button.correct b { background: rgba(255,255,255,0.2); color: #fff; }
+    .mc-options button.wrong { color: #fff; background: #b54a4a; border-color: #b54a4a; }
+    .mc-options button.wrong b { background: rgba(255,255,255,0.2); color: #fff; }
+
+    .mc-result { margin: 14px 0 0; font-size: 14px; font-weight: 800; }
+    .mc-result.correct { color: #269684; }
+    .mc-result.wrong { color: #b54a4a; }
+
+    .mc-score {
+        position: sticky; bottom: 20px; padding: 16px;
+        color: #fff; background: var(--brand-blue);
+        border-radius: 8px; text-align: center; font-size: 15px; font-weight: 800;
+        box-shadow: 0 4px 15px rgba(0,0,0,0.2);
+    }
+
+    .answer-toggle { display: flex; justify-content: center; align-items: center; flex-wrap: wrap; gap: 10px; margin: 24px 0; }
+    .answer-toggle button {
+        min-height: 46px; padding: 0 20px;
+        border: 1px solid var(--brand-blue); border-radius: 8px;
+        background: #fff; font-size: 14px; font-weight: 800; color: var(--brand-blue); cursor: pointer;
+    }
+    .answer-toggle button:hover { background: #f0fafa; }
+    .answer-toggle button:disabled { opacity: 0.4; cursor: not-allowed; }
+
+    .score {
+        padding: 12px 16px; color: var(--brand-blue); background: #e6f3f0;
+        border-radius: 8px; font-size: 14px; font-weight: 800;
+    }
+
+
+    .practical-settings {
+        display: flex; flex-wrap: wrap; align-items: center; gap: 12px; margin-top: 12px; padding: 12px;
+        background: var(--cream); border: 1px solid var(--line); border-radius: 8px;
+    }
+    .practical-settings > span { font-size: 13px; font-weight: 800; color: var(--brand-blue); }
+    .practical-settings label { display: flex; align-items: center; gap: 6px; font-size: 12px; font-weight: 700; color: var(--muted); }
+    .practical-settings input { width: 64px; height: 32px; padding: 0 8px; border: 1px solid var(--line); border-radius: 4px; font-weight: 700; color: var(--ink); }
+    .paper {
+        max-width: 100%; margin: 25px auto; padding: 40px 46px;
+        background: #fff; box-shadow: 0 10px 35px rgba(0,0,0,0.05); border-radius: 8px;
+    }
+    .paper-head {
+        display: flex; justify-content: space-between; align-items: flex-end; gap: 20px; flex-wrap: wrap;
+        padding-bottom: 18px; border-bottom: 3px solid var(--brand-blue);
+    }
+    .ph-brand { margin: 0 0 6px; font-size: 13px; font-weight: 700; color: var(--muted); }
+    .paper-head h2 { margin: 0; font-size: 30px; font-weight: 900; color: var(--brand-blue); letter-spacing: -0.01em; }
+    .paper-head h2 small { margin-left: 8px; font-size: 0.5em; font-weight: 800; color: var(--muted); letter-spacing: 0; }
+    .ph-meta { margin: 8px 0 0; font-size: 13px; font-weight: 700; color: var(--muted); }
+    .ph-fields { display: flex; gap: 18px; flex: none; }
+    .ph-field { display: flex; align-items: flex-end; gap: 8px; font-size: 14px; font-weight: 800; color: var(--ink); }
+    .ph-field .line { display: inline-block; width: 60px; height: 22px; border-bottom: 2px solid var(--line); }
+
+    .test-list, .answer-list, .mc-list, .mc-key { list-style: none; padding: 0; }
+    .test-list {
+        display: grid; grid-template-columns: repeat(3, minmax(0, 1fr));
+        gap: 0 20px; margin: 20px 0 0;
+    }
+    .test-list li { display: flex; gap: 10px; padding: 12px 0; border-bottom: 1px solid var(--line); font-size: 15px; }
+    .q-no { flex: none; min-width: 24px; padding-top: 2px; color: var(--brand-blue); font-size: 13px; font-weight: 800; }
+    .q-body { flex: 1; min-width: 0; }
+    .q-body strong { overflow-wrap: anywhere; font-size: 16px; }
+    .test-list textarea {
+        display: block; width: 100%; min-height: 46px; margin-top: 8px;
+        border: 1px dashed #bbb; border-radius: 4px; padding: 8px; font-size: 13px; font-weight: 600; resize: none;
+    }
+
+    .name-input { width: 120px; border: none; border-bottom: 2px solid var(--line); background: transparent; font-size: inherit; font-weight: bold; text-align: center; color: var(--brand-blue); padding: 2px 5px; outline: none; transition: border-color 0.2s; font-family: inherit;}
+    .name-input:focus { border-bottom-color: var(--brand-blue); }
+    .web-answer { margin-top: 8px; color: #269684; font-size: 13px; font-weight: 700; }
+    .web-answer p { margin: 0; }
+    .grade { display: flex; gap: 6px; margin-top: 8px; }
+    .grade button { padding: 5px 10px; border: 1px solid var(--line); background: #fff; font-size: 11px; font-weight: 800; border-radius: 4px; cursor: pointer; }
+    .grade .correct.on { color: #fff; background: #269684; border-color: #269684; }
+    .grade .wrong.on { color: #fff; background: #b54a4a; border-color: #b54a4a; }
+
+    /* 인쇄 전용 요소: 화면에서는 숨김 */
+    .answer-sheet, .mc-paper, .print-only, .print-meaning { display: none; }
+    .print-note { text-align: center; color: var(--muted); font-size: 13px; margin-top: 20px; font-weight: 600; }
+    .mc-score button {
+        margin-left: 10px; padding: 6px 12px; color: var(--brand-blue); background: #fff;
+        border: 0; border-radius: 6px; font-size: 13px; font-weight: 800; cursor: pointer;
+    }
+
+    footer {
+        padding: 35px max(5vw, 20px); color: #fff; background: #0c3631;
+        font-size: 13px; font-weight: 600; text-align: center; border-top: 4px solid var(--brand-red);
+    }
+
+    @media (max-width: 900px) {
+        .layout { flex-direction: column; }
+        .sidebar { width: 100%; flex: none; position: static; }
+        .days { grid-template-columns: repeat(10, 1fr); max-height: none; overflow: visible;}
+        .test-list { grid-template-columns: repeat(2, 1fr); }
+    }
+
+    @media (max-width: 600px) {
+        .days { grid-template-columns: repeat(5, 1fr); }
+        .cards { grid-template-columns: 1fr; }
+        .paper { padding: 24px 16px; }
+        .mc-options { grid-template-columns: 1fr; }
+        .test-list { grid-template-columns: 1fr; }
+        .tabs { overflow: auto; } .tabs button { flex: 1; white-space: nowrap; }
+    }
+
+    @page { size: A4 portrait; margin: 12mm 12mm 13mm; }
+
+    @media print {
+        html, body { background: #fff !important; }
+        body { color: #111; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+        .no-print, .hero, .tabs, .sidebar, footer { display: none !important; }
+        .layout { display: block; max-width: none; margin: 0; padding: 0; gap: 0; }
+        .content { width: 100%; }
+        .print-only { display: block; }
+
+        /* 공통 시험지 */
+        .paper { max-width: none; margin: 0; padding: 0; background: none; box-shadow: none; border-radius: 0; }
+        .tabs { overflow: visible; }
+        .paper-head { flex-wrap: nowrap; gap: 6mm; padding-bottom: 2.6mm; border-bottom: 0.6mm solid var(--brand-blue); break-after: avoid; page-break-after: avoid; }
+        .ph-brand { margin: 0 0 1mm; font-size: 8pt; color: #555; }
+        .paper-head h2 { font-size: 17pt; line-height: 1.15; color: var(--brand-blue); }
+        .paper-head h2 small { color: #555; }
+        .ph-meta { margin: 1.4mm 0 0; font-size: 8.5pt; color: #444; }
+        .ph-fields { gap: 6mm; }
+        .ph-field { gap: 1.5mm; font-size: 9.5pt; color: #111; }
+        .ph-field .line { width: 16mm; height: 5.5mm; border-bottom: 0.3mm solid #222; }
+        .name-input { width: 30mm; height: 5.5mm; padding: 0 1mm; color: #000; font-size: 10pt; text-align: left; border: 0; border-bottom: 0.3mm solid #222; border-radius: 0; }
+        .name-input::placeholder { color: transparent !important; }
+
+        /* 주관식 시험지 */
+        .test-list { grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 0 5mm; margin: 2mm 0 0; }
+        .test-list li { break-inside: avoid; page-break-inside: avoid; gap: 1.6mm; padding: 2.4mm 0 0; border-bottom: 0; font-size: 10pt; }
+        .q-no { min-width: 5.5mm; padding-top: 0.5mm; font-size: 8.5pt; color: var(--brand-blue); }
+        .q-body strong { display: block; font-size: 10pt; line-height: 1.25; color: #000; overflow-wrap: anywhere; }
+        .test-list textarea {
+            display: block; width: 100%; height: 6.5mm; min-height: 0; margin: 0; padding: 0;
+            overflow: hidden; color: transparent; background: none;
+            border: 0; border-bottom: 0.25mm solid #8a8a8a; border-radius: 0;
+        }
+        .test-list textarea::placeholder { color: transparent !important; opacity: 0 !important; }
+        .web-answer { display: none !important; }
+
+        /* 정답지 (새 페이지) */
+        .answer-sheet { display: block !important; break-before: page; page-break-before: always; }
+        .answer-list { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 0 5mm; margin: 2mm 0 0; }
+        .answer-list li { display: flex; gap: 1.4mm; break-inside: avoid; page-break-inside: avoid; padding: 1.5mm 0; border-bottom: 0.2mm solid #d6d6d6; font-size: 8.5pt; line-height: 1.3; }
+        .answer-list .q-no { min-width: 5mm; padding-top: 0.2mm; font-size: 7.5pt; }
+        .answer-list strong { display: block; font-size: 9pt; color: #000; overflow-wrap: anywhere; }
+        .answer-list .mean { display: block; color: #333; }
+
+        /* 객관식 시험지 */
+        body[data-test-mode="multiple"] .mc-paper, body[data-test-mode="practical"] .mc-paper { display: block !important; }
+        .mc-list { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0 8mm; margin: 1mm 0 0; }
+        .mc-list li { display: flex; gap: 1.6mm; break-inside: avoid; page-break-inside: avoid; padding: 2mm 0 1.8mm; border-bottom: 0.2mm solid #dcdcdc; }
+        .mc-list strong { display: block; margin-bottom: 1mm; font-size: 11pt; color: #000; }
+        .opts { display: grid; grid-template-columns: 1fr 1fr; gap: 0.6mm 3mm; font-size: 8.6pt; line-height: 1.28; color: #222; }
+        .opts, .answer-list .mean, .print-meaning, .mc-options button { word-break: keep-all; }
+        .opts span { display: flex; gap: 1mm; min-width: 0; overflow-wrap: anywhere; }
+        .opts i { flex: none; font-style: normal; font-weight: 700; color: var(--brand-blue); }
+        .mc-key { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 0 5mm; margin: 2mm 0 0; }
+        .mc-key li { display: flex; align-items: baseline; gap: 1.6mm; break-inside: avoid; padding: 1.5mm 0; border-bottom: 0.2mm solid #d6d6d6; font-size: 8.5pt; }
+        .mc-key b { font-size: 11pt; color: var(--brand-blue); }
+        .mc-key .q-no { min-width: 6mm; }
+        .mc-key .w { min-width: 0; overflow: hidden; color: #555; white-space: nowrap; text-overflow: ellipsis; }
+
+        /* 단어 학습 / 단어장 화면을 인쇄할 때: 단어 + 뜻 목록 */
+        .cards { grid-template-columns: 1fr 1fr; gap: 0 8mm; margin-top: 2mm; }
+        .card { display: flex; gap: 2mm; min-height: 0; padding: 1.8mm 0; background: none; border: 0; border-bottom: 0.2mm solid #d6d6d6; border-radius: 0; box-shadow: none; break-inside: avoid; page-break-inside: avoid; }
+        .card .num { min-width: 6mm; font-size: 8pt; color: var(--brand-blue); }
+        .card .meta, .card .meaning, .card .memory-buttons, .card .star { display: none !important; }
+        .card h3 { margin: 0 0 0.5mm; font-size: 11pt; color: #000; }
+        .print-meaning { display: block; font-size: 9pt; color: #333; line-height: 1.35; }
+        .empty { padding: 10mm; }
+    }
+    
+    #netlify-ro-extension, netlify-toolbar, .netlify-toolbar {
+        display: none !important;
+        visibility: hidden !important;
+        opacity: 0 !important;
+        pointer-events: none !important;
+    }
+
+    </style>
+</head>
+<body>
+    <header class="hero no-print">
+        <div class="brand">
+            <span class="mark">A</span>
+            <span>
+                <strong>에이스 영어학원</strong>
+                <small>수능 필수 어휘 완벽 대비</small>
+            </span>
+        </div>
+        <p class="eyebrow">중등 수능 실력 다지기</p>
+        <h1>
+            비상 보카픽 
+            <em>중등 수능 실력</em>
+        </h1>
+        <p>Day 1–30 단어 학습부터 셀프 테스트와 시험지 출력까지 완벽하게 준비하세요.</p>
+    </header>
+    <nav class="tabs no-print">
+        <button data-mode="study" class="active">단어 학습</button>
+        <button data-mode="test">셀프 테스트</button>
+        <button data-mode="bookmarks">
+            나만의 단어장 
+            <b id="bookmark-count">0</b>
+            <small id="mc-wrong-count">복습 어휘 0</small>
+        </button>
+    </nav>
+    
+    <div class="layout">
+        <aside class="sidebar no-print">
+            <div class="controls-box" id="controls">
+                <div class="control-head">
+                    <h2>Day 선택</h2>
+                    <div class="control-btns">
+                        <button id="all-days" class="check">전체 선택</button>
+                        <button id="clear-days" class="check outline">선택 해제</button>
+                    </div>
+                </div>
+                <div class="selection-summary">
+                    <strong id="selection-total"></strong>
+                    <span id="selection-days"></span>
+                </div>
+                <div class="days" id="days"></div>
+            </div>
+        </aside>
+
+        <main class="content">
+            <section id="study">
+                <div class="section-head no-print">
+                    <div>
+                        <h2 id="study-heading">단어 학습</h2>
+                        <small id="study-guide">우측의 별(★)을 누르면 나만의 단어장에 저장됩니다.</small>
+                    </div>
+                    <div style="display: flex; gap: 10px; align-items: center; flex-wrap: wrap;">
+                        <button id="quick-test-btn" class="check" hidden style="background:var(--brand-blue); color:#fff; border:none; padding:10px 16px; border-radius:8px; font-weight:800; cursor:pointer; box-shadow: 0 4px 10px rgba(16,40,117,0.15); font-size:14px; transition: 0.2s;">🚀 복습 단어로 테스트 보기</button>
+                        <input class="search" id="search" placeholder="🔍 단어나 뜻 검색">
+                    </div>
+                </div>
+                <div class="memory-filters no-print" id="memory-filters">
+                    <button data-filter="all" class="on">전체 보기</button>
+                    <button data-filter="unknown">
+                        아직 몰라요 
+                        <b id="unknown-count">0</b>
+                    </button>
+                    <button data-filter="unsure">
+                        헷갈려요 
+                        <b id="unsure-count">0</b>
+                    </button>
+                    <button data-filter="known">
+                        외웠어요 
+                        <b id="known-count">0</b>
+                    </button>
+                </div>
+                <div class="print-only" id="study-print-head"></div>
+                <div class="cards" id="cards"></div>
+            </section>
+            
+            <section id="test" hidden>
+                <div class="test-subtabs no-print">
+                    <button data-test-mode="multiple" class="on">
+                        <strong>객관식 테스트</strong>
+                        <span>영단어의 뜻을 4지선다로 선택</span>
+                    </button>
+                    <button data-test-mode="writing">
+                        <strong>주관식 / 시험지 출력</strong>
+                        <span>영단어 뜻을 직접 적거나 인쇄</span>
+                    </button>
+                    <button data-test-mode="practical">
+                        <strong>실전 테스트</strong>
+                        <span>뜻/단어 무작위 50:50</span>
+                    </button>
+                </div>
+                
+                <div class="test-head no-print">
+                    <div>
+                        <h2 id="test-heading">4지선다 객관식</h2>
+                        <p id="test-description" style="margin: 8px 0 0; color: var(--muted); font-size: 14px; font-weight: 500;">영단어를 보고 알맞은 뜻을 선택하세요. 바로 채점됩니다.</p>
+                        <strong class="selected-count" id="selected-count"></strong>
+                    </div>
+                    <div class="test-actions">
+                        <label>
+                            시험 범위 지정
+                            <select id="test-source">
+                                <option value="review">나만의 단어장 단어만</option>
+                                <option value="all" selected>선택된 Day 전체 단어</option>
+                                <option value="mcWrong">복습 어휘 단어만</option>
+                            </select>
+                        </label>
+                        <label>
+                            출제 문항 수
+                            <input id="test-count" type="number" min="1" value="20">
+                        </label>
+                        <button class="print" id="shuffle-test">🔀 문제 다시 섞기</button>
+                        <button class="print" id="print-test" onclick="window.print()">객관식 시험지 인쇄</button>
+                    </div>
+                    <div id="practical-settings" class="practical-settings" hidden>
+                        <span>출제 비율</span>
+                        <label>뜻 찾기 <input id="en-ko-count" type="number" min="0" value="10"></label>
+                        <label>단어 찾기 <input id="ko-en-count" type="number" min="0" value="10"></label>
+                    </div>
+                </div>
+                
+                <div id="progress-container" class="no-print" hidden>
+                    <div class="progress-wrapper">
+                        <div class="progress-fill" id="progress-fill"></div>
+                    </div>
+                    <p class="progress-text" id="progress-text">0 / 20 완료</p>
+                </div>
+
+                <div class="mc-quiz no-print" id="mc-quiz"></div>
+                
+                <div id="writing-area" hidden>
+                    <div class="paper" id="writing-paper">
+                        <div id="writing-head"></div>
+                        <ol class="test-list" id="test-list"></ol>
+                    </div>
+                    <section class="paper answer-sheet" id="answer-sheet">
+                        <div id="answer-head"></div>
+                        <ol class="answer-list" id="answer-list"></ol>
+                    </section>
+                    <p class="print-note no-print">A4 한 장에 약 70문항이 들어가며, 정답지는 마지막 문제 뒤 새 페이지에 자동으로 분리 출력됩니다.</p>
+                    <div class="answer-toggle no-print">
+                        <button id="show-answers">정답 화면에서 바로 확인하기</button>
+                        <strong class="score" id="score" hidden></strong>
+                        <button id="retry-wrong" disabled>틀린 단어 다시 시험보기</button>
+                    </div>
+                </div>
+
+                <div class="mc-paper" id="mc-paper">
+                    <div class="paper">
+                        <div id="mc-head"></div>
+                        <ol class="mc-list" id="mc-list"></ol>
+                    </div>
+                    <section class="paper answer-sheet">
+                        <div id="mc-key-head"></div>
+                        <ol class="mc-key" id="mc-key"></ol>
+                    </section>
+                </div>
+            </section>
+        </main>
+    </div>
+
+    <footer class="no-print">에이스 영어학원 · 비상 보카픽 중등 수능 실력 · 학습 및 복습 기록은 현재 기기 브라우저에 안전하게 자동 저장됩니다.</footer>
+    
+    <script>
+    
+    const WORDS = [{"id": 1, "day": 1, "type": "headword", "word": "carry", "meaning": "나르다; 가지고 다니다"}, {"id": 2, "day": 1, "type": "headword", "word": "appear", "meaning": "나타나다; ~처럼 보이다"}, {"id": 3, "day": 1, "type": "headword", "word": "reach", "meaning": "~에 도착하다; (손이) 닿다"}, {"id": 4, "day": 1, "type": "headword", "word": "lean", "meaning": "기대다; 기울다"}, {"id": 5, "day": 1, "type": "headword", "word": "pull", "meaning": "잡아당기다"}, {"id": 6, "day": 1, "type": "headword", "word": "push", "meaning": "밀다; 누르다"}, {"id": 7, "day": 1, "type": "headword", "word": "behave", "meaning": "행동하다; 예의 바르게 행동하다"}, {"id": 8, "day": 1, "type": "headword", "word": "wander", "meaning": "돌아다니다, 헤매다"}, {"id": 9, "day": 1, "type": "headword", "word": "fold", "meaning": "접다, 포개다"}, {"id": 10, "day": 1, "type": "headword", "word": "bend", "meaning": "구부리다, 숙이다"}, {"id": 11, "day": 1, "type": "headword", "word": "stand", "meaning": "서다, 서 있다"}, {"id": 12, "day": 1, "type": "headword", "word": "instruct", "meaning": "지시하다; 가르치다"}, {"id": 13, "day": 1, "type": "headword", "word": "exercise", "meaning": "운동하다; 운동, 연습"}, {"id": 14, "day": 1, "type": "headword", "word": "float", "meaning": "뜨다; 떠다니다"}, {"id": 15, "day": 1, "type": "headword", "word": "lie", "meaning": "눕다; 거짓말하다; 거짓말"}, {"id": 16, "day": 1, "type": "headword", "word": "tease", "meaning": "놀리다"}, {"id": 17, "day": 1, "type": "headword", "word": "spread", "meaning": "펼치다; 퍼뜨리다; (얇게) 바르다"}, {"id": 18, "day": 1, "type": "headword", "word": "nap", "meaning": "낮잠; 낮잠을 자다"}, {"id": 19, "day": 1, "type": "headword", "word": "hide", "meaning": "숨기다; 숨다"}, {"id": 20, "day": 1, "type": "headword", "word": "rush", "meaning": "돌진하다; 서두르다; 돌진"}, {"id": 21, "day": 1, "type": "headword", "word": "stare", "meaning": "빤히 쳐다보다"}, {"id": 22, "day": 1, "type": "headword", "word": "dive", "meaning": "뛰어들다, 다이빙하다"}, {"id": 23, "day": 1, "type": "headword", "word": "skip", "meaning": "거르다; 생략하다; 깡충깡충 뛰다"}, {"id": 24, "day": 1, "type": "headword", "word": "direct", "meaning": "지도하다, 감독하다; 직접적인"}, {"id": 25, "day": 1, "type": "headword", "word": "catch", "meaning": "잡다"}, {"id": 26, "day": 1, "type": "headword", "word": "roll", "meaning": "구르다, 굴리다"}, {"id": 27, "day": 1, "type": "headword", "word": "spin", "meaning": "돌다, 회전시키다"}, {"id": 28, "day": 1, "type": "headword", "word": "set", "meaning": "놓다; (해·달이) 지다; 세트"}, {"id": 29, "day": 1, "type": "headword", "word": "shoot", "meaning": "(총 등을) 쏘다; (영화·사진을) 찍다"}, {"id": 30, "day": 1, "type": "headword", "word": "approach", "meaning": "~에 다가가다"}, {"id": 31, "day": 2, "type": "headword", "word": "brain", "meaning": "뇌; 지능"}, {"id": 32, "day": 2, "type": "headword", "word": "skin", "meaning": "피부"}, {"id": 33, "day": 2, "type": "headword", "word": "height", "meaning": "키, 높이"}, {"id": 34, "day": 2, "type": "headword", "word": "breathe", "meaning": "숨 쉬다, 호흡하다"}, {"id": 35, "day": 2, "type": "headword", "word": "elbow", "meaning": "팔꿈치"}, {"id": 36, "day": 2, "type": "headword", "word": "knee", "meaning": "무릎"}, {"id": 37, "day": 2, "type": "headword", "word": "shoulder", "meaning": "어깨"}, {"id": 38, "day": 2, "type": "headword", "word": "physical", "meaning": "신체의; 물질의, 물리적인"}, {"id": 39, "day": 2, "type": "headword", "word": "palm", "meaning": "손바닥"}, {"id": 40, "day": 2, "type": "headword", "word": "thumb", "meaning": "엄지손가락"}, {"id": 41, "day": 2, "type": "headword", "word": "chest", "meaning": "가슴, 흉곽; 상자"}, {"id": 42, "day": 2, "type": "headword", "word": "bone", "meaning": "뼈"}, {"id": 43, "day": 2, "type": "headword", "word": "weight", "meaning": "체중, 무게"}, {"id": 44, "day": 2, "type": "headword", "word": "chin", "meaning": "턱"}, {"id": 45, "day": 2, "type": "headword", "word": "beard", "meaning": "턱수염"}, {"id": 46, "day": 2, "type": "headword", "word": "stomach", "meaning": "위, 배"}, {"id": 47, "day": 2, "type": "headword", "word": "slim", "meaning": "날씬한; 얇은"}, {"id": 48, "day": 2, "type": "headword", "word": "throat", "meaning": "목구멍"}, {"id": 49, "day": 2, "type": "headword", "word": "sense", "meaning": "감각; 느끼다"}, {"id": 50, "day": 2, "type": "headword", "word": "sight", "meaning": "보기; 시력, 시각"}, {"id": 51, "day": 2, "type": "headword", "word": "vision", "meaning": "시력; 비전"}, {"id": 52, "day": 2, "type": "headword", "word": "audio", "meaning": "음성의; 음성"}, {"id": 53, "day": 2, "type": "headword", "word": "touch", "meaning": "만지다; 감동시키다; 촉감, 접촉"}, {"id": 54, "day": 2, "type": "headword", "word": "smell", "meaning": "냄새; 후각; 냄새가 나다"}, {"id": 55, "day": 2, "type": "headword", "word": "taste", "meaning": "맛; 미각; 맛이 나다, 맛보다"}, {"id": 56, "day": 2, "type": "headword", "word": "sweet", "meaning": "달콤한"}, {"id": 57, "day": 2, "type": "headword", "word": "bitter", "meaning": "(맛이) 쓴"}, {"id": 58, "day": 2, "type": "headword", "word": "sour", "meaning": "(맛이) 신, 시큼한"}, {"id": 59, "day": 2, "type": "headword", "word": "spicy", "meaning": "양념 맛이 강한, 매운"}, {"id": 60, "day": 2, "type": "headword", "word": "thirsty", "meaning": "목이 마른"}, {"id": 61, "day": 3, "type": "headword", "word": "appearance", "meaning": "외모; 출현"}, {"id": 62, "day": 3, "type": "headword", "word": "gorgeous", "meaning": "아주 멋진"}, {"id": 63, "day": 3, "type": "headword", "word": "blond(e)", "meaning": "금발의"}, {"id": 64, "day": 3, "type": "headword", "word": "skinny", "meaning": "깡마른"}, {"id": 65, "day": 3, "type": "headword", "word": "good-looking", "meaning": "잘생긴"}, {"id": 66, "day": 3, "type": "headword", "word": "curly", "meaning": "곱슬곱슬한"}, {"id": 67, "day": 3, "type": "headword", "word": "beauty", "meaning": "아름다움; 미인"}, {"id": 68, "day": 3, "type": "headword", "word": "bald", "meaning": "대머리의"}, {"id": 69, "day": 3, "type": "headword", "word": "personality", "meaning": "성격; 개성"}, {"id": 70, "day": 3, "type": "headword", "word": "manner", "meaning": "태도; (pl.) 예의; 방법"}, {"id": 71, "day": 3, "type": "headword", "word": "attitude", "meaning": "태도"}, {"id": 72, "day": 3, "type": "headword", "word": "cheerful", "meaning": "쾌활한, 즐거운"}, {"id": 73, "day": 3, "type": "headword", "word": "proud", "meaning": "자랑스러워하는"}, {"id": 74, "day": 3, "type": "headword", "word": "polite", "meaning": "예의 바른, 공손한"}, {"id": 75, "day": 3, "type": "headword", "word": "rude", "meaning": "버릇없는, 무례한"}, {"id": 76, "day": 3, "type": "headword", "word": "lively", "meaning": "활기 넘치는"}, {"id": 77, "day": 3, "type": "headword", "word": "confident", "meaning": "자신감 있는, 확신하는"}, {"id": 78, "day": 3, "type": "headword", "word": "outgoing", "meaning": "외향적인, 사교적인"}, {"id": 79, "day": 3, "type": "headword", "word": "clever", "meaning": "영리한"}, {"id": 80, "day": 3, "type": "headword", "word": "honesty", "meaning": "정직(함)"}, {"id": 81, "day": 3, "type": "headword", "word": "positive", "meaning": "긍정적인; 양성의"}, {"id": 82, "day": 3, "type": "headword", "word": "sharp", "meaning": "예리한, 날카로운; 급격한"}, {"id": 83, "day": 3, "type": "headword", "word": "optimistic", "meaning": "낙관적인"}, {"id": 84, "day": 3, "type": "headword", "word": "creative", "meaning": "창의적인"}, {"id": 85, "day": 3, "type": "headword", "word": "gentle", "meaning": "온화한"}, {"id": 86, "day": 3, "type": "headword", "word": "generous", "meaning": "관대한; 후한"}, {"id": 87, "day": 3, "type": "headword", "word": "realistic", "meaning": "현실적인, 사실적인"}, {"id": 88, "day": 3, "type": "headword", "word": "responsible", "meaning": "책임이 있는, 책임감 있는"}, {"id": 89, "day": 3, "type": "headword", "word": "sincere", "meaning": "진실한, 성실한"}, {"id": 90, "day": 3, "type": "headword", "word": "curious", "meaning": "호기심이 많은; 궁금한"}, {"id": 91, "day": 4, "type": "headword", "word": "household", "meaning": "가정, 가구; 가정의"}, {"id": 92, "day": 4, "type": "headword", "word": "relative", "meaning": "친척"}, {"id": 93, "day": 4, "type": "headword", "word": "nephew", "meaning": "(남자) 조카"}, {"id": 94, "day": 4, "type": "headword", "word": "niece", "meaning": "(여자) 조카"}, {"id": 95, "day": 4, "type": "headword", "word": "elderly", "meaning": "나이가 지긋한"}, {"id": 96, "day": 4, "type": "headword", "word": "bury", "meaning": "묻다, 매장하다"}, {"id": 97, "day": 4, "type": "headword", "word": "death", "meaning": "죽음"}, {"id": 98, "day": 4, "type": "headword", "word": "childhood", "meaning": "어린 시절"}, {"id": 99, "day": 4, "type": "headword", "word": "lifetime", "meaning": "일생, 평생; 일생의"}, {"id": 100, "day": 4, "type": "headword", "word": "infant", "meaning": "유아"}, {"id": 101, "day": 4, "type": "headword", "word": "adult", "meaning": "어른; 어른의"}, {"id": 102, "day": 4, "type": "headword", "word": "senior", "meaning": "고령의, 손위의; 연장자"}, {"id": 103, "day": 4, "type": "headword", "word": "experience", "meaning": "경험, 경력; 경험하다"}, {"id": 104, "day": 4, "type": "headword", "word": "worth", "meaning": "~의 가치가 있는; 가치"}, {"id": 105, "day": 4, "type": "headword", "word": "failure", "meaning": "실패"}, {"id": 106, "day": 4, "type": "headword", "word": "success", "meaning": "성공"}, {"id": 107, "day": 4, "type": "headword", "word": "overcome", "meaning": "극복하다"}, {"id": 108, "day": 4, "type": "headword", "word": "youth", "meaning": "젊음; 청년 (시절)"}, {"id": 109, "day": 4, "type": "headword", "word": "usual", "meaning": "보통의, 평소의"}, {"id": 110, "day": 4, "type": "headword", "word": "ordinary", "meaning": "보통의, 평범한"}, {"id": 111, "day": 4, "type": "headword", "word": "friendship", "meaning": "우정"}, {"id": 112, "day": 4, "type": "headword", "word": "relationship", "meaning": "관계; 관련(성)"}, {"id": 113, "day": 4, "type": "headword", "word": "familiar", "meaning": "친숙한, 익숙한"}, {"id": 114, "day": 4, "type": "headword", "word": "stranger", "meaning": "낯선 사람; 처음 온 사람"}, {"id": 115, "day": 4, "type": "headword", "word": "helpful", "meaning": "도움이 되는"}, {"id": 116, "day": 4, "type": "headword", "word": "human", "meaning": "인간의; 인간"}, {"id": 117, "day": 4, "type": "headword", "word": "neighbor", "meaning": "이웃"}, {"id": 118, "day": 4, "type": "headword", "word": "promise", "meaning": "약속; 약속하다"}, {"id": 119, "day": 4, "type": "headword", "word": "partner", "meaning": "짝, 배우자"}, {"id": 120, "day": 4, "type": "headword", "word": "fellow", "meaning": "동료"}, {"id": 121, "day": 5, "type": "headword", "word": "become", "meaning": "~이 되다"}, {"id": 122, "day": 5, "type": "headword", "word": "profession", "meaning": "직업"}, {"id": 123, "day": 5, "type": "headword", "word": "musician", "meaning": "음악가"}, {"id": 124, "day": 5, "type": "headword", "word": "teller", "meaning": "금전 출납계원; 이야기하는 사람"}, {"id": 125, "day": 5, "type": "headword", "word": "astronaut", "meaning": "우주 비행사"}, {"id": 126, "day": 5, "type": "headword", "word": "professor", "meaning": "교수"}, {"id": 127, "day": 5, "type": "headword", "word": "officer", "meaning": "공무원; 장교"}, {"id": 128, "day": 5, "type": "headword", "word": "soldier", "meaning": "군인"}, {"id": 129, "day": 5, "type": "headword", "word": "pilot", "meaning": "조종사, 비행사"}, {"id": 130, "day": 5, "type": "headword", "word": "vet", "meaning": "수의사"}, {"id": 131, "day": 5, "type": "headword", "word": "engineer", "meaning": "기술자, 기사"}, {"id": 132, "day": 5, "type": "headword", "word": "operator", "meaning": "조작자, 기사"}, {"id": 133, "day": 5, "type": "headword", "word": "clerk", "meaning": "사무원; 점원"}, {"id": 134, "day": 5, "type": "headword", "word": "poet", "meaning": "시인"}, {"id": 135, "day": 5, "type": "headword", "word": "accountant", "meaning": "회계사"}, {"id": 136, "day": 5, "type": "headword", "word": "director", "meaning": "감독; 연출가"}, {"id": 137, "day": 5, "type": "headword", "word": "lawyer", "meaning": "변호사, 법률가"}, {"id": 138, "day": 5, "type": "headword", "word": "counselor", "meaning": "상담역, 카운슬러"}, {"id": 139, "day": 5, "type": "headword", "word": "businessman", "meaning": "사업가, 경영인"}, {"id": 140, "day": 5, "type": "headword", "word": "photographer", "meaning": "사진사, 사진작가"}, {"id": 141, "day": 5, "type": "headword", "word": "guide", "meaning": "안내인; 안내서; 안내하다"}, {"id": 142, "day": 5, "type": "headword", "word": "salesperson", "meaning": "판매원"}, {"id": 143, "day": 5, "type": "headword", "word": "reporter", "meaning": "기자, 리포터"}, {"id": 144, "day": 5, "type": "headword", "word": "carpenter", "meaning": "목수"}, {"id": 145, "day": 5, "type": "headword", "word": "crew", "meaning": "승무원; 팀, 조"}, {"id": 146, "day": 5, "type": "headword", "word": "detective", "meaning": "탐정; 형사"}, {"id": 147, "day": 5, "type": "headword", "word": "athlete", "meaning": "(운동)선수"}, {"id": 148, "day": 5, "type": "headword", "word": "conductor", "meaning": "지휘자; 안내자"}, {"id": 149, "day": 5, "type": "headword", "word": "secretary", "meaning": "비서; 장관"}, {"id": 150, "day": 5, "type": "headword", "word": "architect", "meaning": "건축가"}, {"id": 151, "day": 6, "type": "headword", "word": "emotion", "meaning": "감정"}, {"id": 152, "day": 6, "type": "headword", "word": "nervous", "meaning": "긴장한, 불안해하는"}, {"id": 153, "day": 6, "type": "headword", "word": "lonely", "meaning": "외로운"}, {"id": 154, "day": 6, "type": "headword", "word": "excited", "meaning": "흥분한, 신이 난"}, {"id": 155, "day": 6, "type": "headword", "word": "awesome", "meaning": "굉장한, 아주 멋진"}, {"id": 156, "day": 6, "type": "headword", "word": "awful", "meaning": "끔찍한, 지독한"}, {"id": 157, "day": 6, "type": "headword", "word": "anxious", "meaning": "걱정하는; 열망하는"}, {"id": 158, "day": 6, "type": "headword", "word": "mad", "meaning": "미친; 화가 난"}, {"id": 159, "day": 6, "type": "headword", "word": "surprised", "meaning": "놀란"}, {"id": 160, "day": 6, "type": "headword", "word": "amaze", "meaning": "놀라게 하다"}, {"id": 161, "day": 6, "type": "headword", "word": "pity", "meaning": "연민, 동정"}, {"id": 162, "day": 6, "type": "headword", "word": "sympathy", "meaning": "동정(심); 공감"}, {"id": 163, "day": 6, "type": "headword", "word": "miss", "meaning": "그리워하다; 놓치다"}, {"id": 164, "day": 6, "type": "headword", "word": "silly", "meaning": "바보 같은, 우스꽝스러운"}, {"id": 165, "day": 6, "type": "headword", "word": "depressed", "meaning": "우울한, 의기소침한"}, {"id": 166, "day": 6, "type": "headword", "word": "thankful", "meaning": "감사하는"}, {"id": 167, "day": 6, "type": "headword", "word": "apologize", "meaning": "사과하다"}, {"id": 168, "day": 6, "type": "headword", "word": "frustrate", "meaning": "좌절시키다"}, {"id": 169, "day": 6, "type": "headword", "word": "upset", "meaning": "화가 난; 속상하게 하다"}, {"id": 170, "day": 6, "type": "headword", "word": "annoy", "meaning": "짜증나게 하다; 귀찮게 하다"}, {"id": 171, "day": 6, "type": "headword", "word": "terrible", "meaning": "무서운, 끔찍한, 지독한"}, {"id": 172, "day": 6, "type": "headword", "word": "disappointed", "meaning": "실망한, 낙담한"}, {"id": 173, "day": 6, "type": "headword", "word": "regret", "meaning": "후회하다; 후회, 유감"}, {"id": 174, "day": 6, "type": "headword", "word": "shocking", "meaning": "충격적인"}, {"id": 175, "day": 6, "type": "headword", "word": "ashamed", "meaning": "부끄러워하는"}, {"id": 176, "day": 6, "type": "headword", "word": "bother", "meaning": "괴롭히다, 귀찮게 하다"}, {"id": 177, "day": 6, "type": "headword", "word": "embarrass", "meaning": "당황하게 하다"}, {"id": 178, "day": 6, "type": "headword", "word": "horrible", "meaning": "무서운, 끔찍한"}, {"id": 179, "day": 6, "type": "headword", "word": "scary", "meaning": "무서운, 겁나는"}, {"id": 180, "day": 6, "type": "headword", "word": "delight", "meaning": "(큰) 기쁨; 매우 기쁘게 하다"}, {"id": 181, "day": 7, "type": "headword", "word": "express", "meaning": "표현하다; 급행의"}, {"id": 182, "day": 7, "type": "headword", "word": "intend", "meaning": "의도하다"}, {"id": 183, "day": 7, "type": "headword", "word": "desire", "meaning": "욕구, 갈망; 바라다"}, {"id": 184, "day": 7, "type": "headword", "word": "consider", "meaning": "고려하다; (~로) 여기다"}, {"id": 185, "day": 7, "type": "headword", "word": "deny", "meaning": "부인하다, 부정하다"}, {"id": 186, "day": 7, "type": "headword", "word": "allow", "meaning": "허락하다, 허용하다"}, {"id": 187, "day": 7, "type": "headword", "word": "doubt", "meaning": "의심; 의심하다"}, {"id": 188, "day": 7, "type": "headword", "word": "respect", "meaning": "존경하다, 존중하다; 존경, 존중"}, {"id": 189, "day": 7, "type": "headword", "word": "anticipate", "meaning": "예상하다, 기대하다"}, {"id": 190, "day": 7, "type": "headword", "word": "compare", "meaning": "비교하다"}, {"id": 191, "day": 7, "type": "headword", "word": "guess", "meaning": "추측하다; 추측"}, {"id": 192, "day": 7, "type": "headword", "word": "suppose", "meaning": "추측하다; 가정하다"}, {"id": 193, "day": 7, "type": "headword", "word": "remind", "meaning": "생각나게 하다, 상기시키다"}, {"id": 194, "day": 7, "type": "headword", "word": "belief", "meaning": "믿음, 신뢰"}, {"id": 195, "day": 7, "type": "headword", "word": "unbelievable", "meaning": "믿을 수 없는, 믿기 어려운"}, {"id": 196, "day": 7, "type": "headword", "word": "realize", "meaning": "깨닫다; 실현하다"}, {"id": 197, "day": 7, "type": "headword", "word": "decide", "meaning": "결정하다, 결심하다"}, {"id": 198, "day": 7, "type": "headword", "word": "confuse", "meaning": "혼란시키다; 혼동하다"}, {"id": 199, "day": 7, "type": "headword", "word": "imagine", "meaning": "상상하다"}, {"id": 200, "day": 7, "type": "headword", "word": "contrast", "meaning": "대조, 차이; 대조하다"}, {"id": 201, "day": 7, "type": "headword", "word": "hesitate", "meaning": "주저하다, 망설이다"}, {"id": 202, "day": 7, "type": "headword", "word": "concentrate", "meaning": "집중하다"}, {"id": 203, "day": 7, "type": "headword", "word": "quickly", "meaning": "빨리, 신속히"}, {"id": 204, "day": 7, "type": "headword", "word": "rapid", "meaning": "빠른, 신속한"}, {"id": 205, "day": 7, "type": "headword", "word": "narrow", "meaning": "좁은; 편협한"}, {"id": 206, "day": 7, "type": "headword", "word": "reason", "meaning": "이유; 이성"}, {"id": 207, "day": 7, "type": "headword", "word": "concern", "meaning": "걱정; 관심; 걱정하다"}, {"id": 208, "day": 7, "type": "headword", "word": "argue", "meaning": "말다툼하다; 주장하다"}, {"id": 209, "day": 7, "type": "headword", "word": "conclusion", "meaning": "결론, 결말"}, {"id": 210, "day": 7, "type": "headword", "word": "attract", "meaning": "끌어들이다; (마음을) 끌다"}, {"id": 211, "day": 8, "type": "headword", "word": "greet", "meaning": "인사하다, 맞이하다"}, {"id": 212, "day": 8, "type": "headword", "word": "communicate", "meaning": "의사소통하다"}, {"id": 213, "day": 8, "type": "headword", "word": "introduce", "meaning": "소개하다; 도입하다"}, {"id": 214, "day": 8, "type": "headword", "word": "speech", "meaning": "연설; 말"}, {"id": 215, "day": 8, "type": "headword", "word": "avoid", "meaning": "피하다; 막다"}, {"id": 216, "day": 8, "type": "headword", "word": "react", "meaning": "반응하다"}, {"id": 217, "day": 8, "type": "headword", "word": "language", "meaning": "언어, 말"}, {"id": 218, "day": 8, "type": "headword", "word": "discuss", "meaning": "논의하다, 토론하다"}, {"id": 219, "day": 8, "type": "headword", "word": "mention", "meaning": "언급하다, 말하다; 언급"}, {"id": 220, "day": 8, "type": "headword", "word": "advise", "meaning": "충고하다, 조언하다"}, {"id": 221, "day": 8, "type": "headword", "word": "conversation", "meaning": "대화"}, {"id": 222, "day": 8, "type": "headword", "word": "chat", "meaning": "수다를 떨다; 수다, 잡담"}, {"id": 223, "day": 8, "type": "headword", "word": "reply", "meaning": "대답하다; 대답"}, {"id": 224, "day": 8, "type": "headword", "word": "nod", "meaning": "(고개를) 끄덕이다; 끄덕임"}, {"id": 225, "day": 8, "type": "headword", "word": "bow", "meaning": "(고개 숙여) 인사하다, 절하다; 절; 활"}, {"id": 226, "day": 8, "type": "headword", "word": "accept", "meaning": "받아들이다"}, {"id": 227, "day": 8, "type": "headword", "word": "disagree", "meaning": "동의하지 않다, 의견이 다르다"}, {"id": 228, "day": 8, "type": "headword", "word": "mind", "meaning": "마음, 정신; 신경쓰다"}, {"id": 229, "day": 8, "type": "headword", "word": "negative", "meaning": "부정적인; 음성의"}, {"id": 230, "day": 8, "type": "headword", "word": "gesture", "meaning": "몸짓, 제스처"}, {"id": 231, "day": 8, "type": "headword", "word": "object", "meaning": "반대하다; 물건; 목적"}, {"id": 232, "day": 8, "type": "headword", "word": "trust", "meaning": "신뢰하다, 믿다; 신뢰"}, {"id": 233, "day": 8, "type": "headword", "word": "respond", "meaning": "대답하다; 반응하다"}, {"id": 234, "day": 8, "type": "headword", "word": "suggest", "meaning": "제안하다"}, {"id": 235, "day": 8, "type": "headword", "word": "encourage", "meaning": "용기를 북돋우다, 장려하다"}, {"id": 236, "day": 8, "type": "headword", "word": "repeat", "meaning": "반복하다; 반복"}, {"id": 237, "day": 8, "type": "headword", "word": "whisper", "meaning": "속삭이다; 속삭임"}, {"id": 238, "day": 8, "type": "headword", "word": "praise", "meaning": "칭찬하다; 칭찬"}, {"id": 239, "day": 8, "type": "headword", "word": "beg", "meaning": "간청하다; 구걸하다"}, {"id": 240, "day": 8, "type": "headword", "word": "pretend", "meaning": "~인 체하다"}, {"id": 241, "day": 9, "type": "headword", "word": "field", "meaning": "들판; 분야; 현장; 경기장"}, {"id": 242, "day": 9, "type": "headword", "word": "station", "meaning": "역; 정거장; (관공)서; 방송국"}, {"id": 243, "day": 9, "type": "headword", "word": "factory", "meaning": "공장"}, {"id": 244, "day": 9, "type": "headword", "word": "site", "meaning": "장소; 현장; (인터넷) 사이트"}, {"id": 245, "day": 9, "type": "headword", "word": "spot", "meaning": "장소; 반점"}, {"id": 246, "day": 9, "type": "headword", "word": "downtown", "meaning": "도심의; 도심에; 번화가"}, {"id": 247, "day": 9, "type": "headword", "word": "indoor", "meaning": "실내의"}, {"id": 248, "day": 9, "type": "headword", "word": "lawn", "meaning": "잔디(밭)"}, {"id": 249, "day": 9, "type": "headword", "word": "yard", "meaning": "마당, 뜰"}, {"id": 250, "day": 9, "type": "headword", "word": "pasture", "meaning": "초원, 목초지"}, {"id": 251, "day": 9, "type": "headword", "word": "orchard", "meaning": "과수원"}, {"id": 252, "day": 9, "type": "headword", "word": "port", "meaning": "항구, 항만"}, {"id": 253, "day": 9, "type": "headword", "word": "drugstore", "meaning": "약국"}, {"id": 254, "day": 9, "type": "headword", "word": "cafeteria", "meaning": "구내식당"}, {"id": 255, "day": 9, "type": "headword", "word": "shelter", "meaning": "피난처; 보호 시설"}, {"id": 256, "day": 9, "type": "headword", "word": "booth", "meaning": "작은 공간, 부스"}, {"id": 257, "day": 9, "type": "headword", "word": "fountain", "meaning": "분수"}, {"id": 258, "day": 9, "type": "headword", "word": "castle", "meaning": "성(城), 성곽"}, {"id": 259, "day": 9, "type": "headword", "word": "address", "meaning": "주소; 연설하다"}, {"id": 260, "day": 9, "type": "headword", "word": "structure", "meaning": "구조; 건축물"}, {"id": 261, "day": 9, "type": "headword", "word": "roof", "meaning": "지붕"}, {"id": 262, "day": 9, "type": "headword", "word": "stair", "meaning": "계단"}, {"id": 263, "day": 9, "type": "headword", "word": "elevator", "meaning": "승강기, 엘리베이터"}, {"id": 264, "day": 9, "type": "headword", "word": "chimney", "meaning": "굴뚝"}, {"id": 265, "day": 9, "type": "headword", "word": "entrance", "meaning": "입구; 입장; 입학"}, {"id": 266, "day": 9, "type": "headword", "word": "ceiling", "meaning": "천장"}, {"id": 267, "day": 9, "type": "headword", "word": "basement", "meaning": "지하실, 지하(층)"}, {"id": 268, "day": 9, "type": "headword", "word": "garage", "meaning": "차고"}, {"id": 269, "day": 9, "type": "headword", "word": "brick", "meaning": "벽돌"}, {"id": 270, "day": 9, "type": "headword", "word": "construct", "meaning": "건설하다"}, {"id": 271, "day": 10, "type": "headword", "word": "noodle", "meaning": "국수, 면"}, {"id": 272, "day": 10, "type": "headword", "word": "seafood", "meaning": "해산물"}, {"id": 273, "day": 10, "type": "headword", "word": "pepper", "meaning": "후추; 고추"}, {"id": 274, "day": 10, "type": "headword", "word": "meal", "meaning": "식사, 끼니"}, {"id": 275, "day": 10, "type": "headword", "word": "diet", "meaning": "식사; 식단; 식습관"}, {"id": 276, "day": 10, "type": "headword", "word": "flavor", "meaning": "맛, 풍미"}, {"id": 277, "day": 10, "type": "headword", "word": "appetizer", "meaning": "애피타이저, 식욕을 돋우는 것"}, {"id": 278, "day": 10, "type": "headword", "word": "dessert", "meaning": "디저트, 후식"}, {"id": 279, "day": 10, "type": "headword", "word": "chew", "meaning": "씹다"}, {"id": 280, "day": 10, "type": "headword", "word": "swallow", "meaning": "삼키다"}, {"id": 281, "day": 10, "type": "headword", "word": "bite", "meaning": "한 입; 물린 상처; 물다"}, {"id": 282, "day": 10, "type": "headword", "word": "recipe", "meaning": "요리법, 레시피"}, {"id": 283, "day": 10, "type": "headword", "word": "plate", "meaning": "접시"}, {"id": 284, "day": 10, "type": "headword", "word": "ingredient", "meaning": "재료, 성분"}, {"id": 285, "day": 10, "type": "headword", "word": "slice", "meaning": "(얇게 썬) 조각; (얇게) 썰다"}, {"id": 286, "day": 10, "type": "headword", "word": "fry", "meaning": "튀기다"}, {"id": 287, "day": 10, "type": "headword", "word": "pot", "meaning": "(깊은) 냄비; 단지"}, {"id": 288, "day": 10, "type": "headword", "word": "pan", "meaning": "(얕은) 냄비, 팬"}, {"id": 289, "day": 10, "type": "headword", "word": "chef", "meaning": "요리사, 주방장"}, {"id": 290, "day": 10, "type": "headword", "word": "mix", "meaning": "섞다, 혼합하다; 혼합(물)"}, {"id": 291, "day": 10, "type": "headword", "word": "boil", "meaning": "끓다, 끓이다"}, {"id": 292, "day": 10, "type": "headword", "word": "pour", "meaning": "붓다, 따르다; (비가) 쏟아지다"}, {"id": 293, "day": 10, "type": "headword", "word": "peel", "meaning": "(껍질을) 벗기다; 껍질"}, {"id": 294, "day": 10, "type": "headword", "word": "bowl", "meaning": "(우묵한) 그릇"}, {"id": 295, "day": 10, "type": "headword", "word": "jar", "meaning": "병; 단지"}, {"id": 296, "day": 10, "type": "headword", "word": "flour", "meaning": "밀가루, (곡물) 가루"}, {"id": 297, "day": 10, "type": "headword", "word": "spoonful", "meaning": "한 숟가락"}, {"id": 298, "day": 10, "type": "headword", "word": "wipe", "meaning": "닦다"}, {"id": 299, "day": 10, "type": "headword", "word": "serve", "meaning": "(음식을) 제공하다, (식사) 시중을 들다"}, {"id": 300, "day": 10, "type": "headword", "word": "straw", "meaning": "빨대; 짚"}, {"id": 301, "day": 11, "type": "headword", "word": "fashion", "meaning": "패션"}, {"id": 302, "day": 11, "type": "headword", "word": "clothes", "meaning": "옷, 의복"}, {"id": 303, "day": 11, "type": "headword", "word": "special", "meaning": "특별한"}, {"id": 304, "day": 11, "type": "headword", "word": "unique", "meaning": "독특한, 고유의"}, {"id": 305, "day": 11, "type": "headword", "word": "suit", "meaning": "정장; ~옷[복]; ~에 어울리다"}, {"id": 306, "day": 11, "type": "headword", "word": "swimsuit", "meaning": "수영복"}, {"id": 307, "day": 11, "type": "headword", "word": "image", "meaning": "이미지, 인상"}, {"id": 308, "day": 11, "type": "headword", "word": "simple", "meaning": "단순한; 간단한"}, {"id": 309, "day": 11, "type": "headword", "word": "plain", "meaning": "무늬가 없는, 수수한"}, {"id": 310, "day": 11, "type": "headword", "word": "pattern", "meaning": "무늬; 양식, 패턴"}, {"id": 311, "day": 11, "type": "headword", "word": "loose", "meaning": "헐렁한; 느슨한"}, {"id": 312, "day": 11, "type": "headword", "word": "tight", "meaning": "꽉 조이는"}, {"id": 313, "day": 11, "type": "headword", "word": "strange", "meaning": "이상한; 낯선"}, {"id": 314, "day": 11, "type": "headword", "word": "normal", "meaning": "평범한, 정상적인; 표준의"}, {"id": 315, "day": 11, "type": "headword", "word": "costume", "meaning": "복장, 의상"}, {"id": 316, "day": 11, "type": "headword", "word": "mask", "meaning": "마스크; 가면"}, {"id": 317, "day": 11, "type": "headword", "word": "wallet", "meaning": "지갑"}, {"id": 318, "day": 11, "type": "headword", "word": "purse", "meaning": "지갑, 핸드백"}, {"id": 319, "day": 11, "type": "headword", "word": "tie", "meaning": "넥타이; 끈; 매다, 묶다"}, {"id": 320, "day": 11, "type": "headword", "word": "jewelry", "meaning": "장신구, 보석류"}, {"id": 321, "day": 11, "type": "headword", "word": "powder", "meaning": "(화장품) 파우더; 가루"}, {"id": 322, "day": 11, "type": "headword", "word": "fabric", "meaning": "천, 직물"}, {"id": 323, "day": 11, "type": "headword", "word": "cotton", "meaning": "면직물; 목화, 솜"}, {"id": 324, "day": 11, "type": "headword", "word": "fur", "meaning": "(동물의) 털, 모피"}, {"id": 325, "day": 11, "type": "headword", "word": "bare", "meaning": "맨-, 벌거벗은"}, {"id": 326, "day": 11, "type": "headword", "word": "fit", "meaning": "맞다, 적합하다; 알맞은; 건강한"}, {"id": 327, "day": 11, "type": "headword", "word": "item", "meaning": "물품, 품목"}, {"id": 328, "day": 11, "type": "headword", "word": "useful", "meaning": "유용한, 쓸모 있는"}, {"id": 329, "day": 11, "type": "headword", "word": "valuable", "meaning": "귀중한, 가치가 큰"}, {"id": 330, "day": 11, "type": "headword", "word": "precious", "meaning": "귀중한, 값비싼"}, {"id": 331, "day": 12, "type": "headword", "word": "spend", "meaning": "(돈·시간·에너지 등을) 쓰다"}, {"id": 332, "day": 12, "type": "headword", "word": "consume", "meaning": "소비하다"}, {"id": 333, "day": 12, "type": "headword", "word": "purchase", "meaning": "구매; 구매하다"}, {"id": 334, "day": 12, "type": "headword", "word": "sell", "meaning": "판매하다, 팔다"}, {"id": 335, "day": 12, "type": "headword", "word": "customer", "meaning": "고객, 손님"}, {"id": 336, "day": 12, "type": "headword", "word": "cart", "meaning": "수레, 카트"}, {"id": 337, "day": 12, "type": "headword", "word": "prefer", "meaning": "더 좋아하다, 선호하다"}, {"id": 338, "day": 12, "type": "headword", "word": "pick", "meaning": "고르다; (과일·꽃 등을) 따다"}, {"id": 339, "day": 12, "type": "headword", "word": "choice", "meaning": "선택(권)"}, {"id": 340, "day": 12, "type": "headword", "word": "option", "meaning": "선택, 옵션"}, {"id": 341, "day": 12, "type": "headword", "word": "pay", "meaning": "지불하다; 급료"}, {"id": 342, "day": 12, "type": "headword", "word": "check", "meaning": "확인[점검]하다; 점검; 수표"}, {"id": 343, "day": 12, "type": "headword", "word": "change", "meaning": "거스름돈; 변화; 바꾸다"}, {"id": 344, "day": 12, "type": "headword", "word": "bill", "meaning": "계산서; 청구서, 고지서"}, {"id": 345, "day": 12, "type": "headword", "word": "receipt", "meaning": "영수증"}, {"id": 346, "day": 12, "type": "headword", "word": "expensive", "meaning": "(값이) 비싼"}, {"id": 347, "day": 12, "type": "headword", "word": "lower", "meaning": "더 낮은; 낮추다, 줄이다"}, {"id": 348, "day": 12, "type": "headword", "word": "discount", "meaning": "할인; 할인하다"}, {"id": 349, "day": 12, "type": "headword", "word": "own", "meaning": "소유하다; 자기 자신의"}, {"id": 350, "day": 12, "type": "headword", "word": "wrap", "meaning": "(포장지 등으로) 포장하다, 싸다"}, {"id": 351, "day": 12, "type": "headword", "word": "pack", "meaning": "(짐을) 싸다, 포장하다; 꾸러미, 짐"}, {"id": 352, "day": 12, "type": "headword", "word": "package", "meaning": "소포, 꾸러미"}, {"id": 353, "day": 12, "type": "headword", "word": "bundle", "meaning": "다발, 묶음"}, {"id": 354, "day": 12, "type": "headword", "word": "refund", "meaning": "환불; 환불하다"}, {"id": 355, "day": 12, "type": "headword", "word": "exchange", "meaning": "교환하다; 환전하다; 교환"}, {"id": 356, "day": 12, "type": "headword", "word": "goods", "meaning": "상품, 물품"}, {"id": 357, "day": 12, "type": "headword", "word": "product", "meaning": "제품, 상품, 생산물"}, {"id": 358, "day": 12, "type": "headword", "word": "brand", "meaning": "상표, 브랜드"}, {"id": 359, "day": 12, "type": "headword", "word": "tag", "meaning": "꼬리표"}, {"id": 360, "day": 12, "type": "headword", "word": "junk", "meaning": "잡동사니, 쓸모없는 물건"}, {"id": 361, "day": 13, "type": "headword", "word": "education", "meaning": "교육"}, {"id": 362, "day": 13, "type": "headword", "word": "elementary", "meaning": "초등학교의; 초급의"}, {"id": 363, "day": 13, "type": "headword", "word": "college", "meaning": "대학, 단과 대학"}, {"id": 364, "day": 13, "type": "headword", "word": "university", "meaning": "대학교"}, {"id": 365, "day": 13, "type": "headword", "word": "attend", "meaning": "(학교에) 다니다; 참석하다"}, {"id": 366, "day": 13, "type": "headword", "word": "absent", "meaning": "결석한, 부재의"}, {"id": 367, "day": 13, "type": "headword", "word": "classmate", "meaning": "반 친구, 급우"}, {"id": 368, "day": 13, "type": "headword", "word": "lesson", "meaning": "수업; 과; 교훈"}, {"id": 369, "day": 13, "type": "headword", "word": "textbook", "meaning": "교과서"}, {"id": 370, "day": 13, "type": "headword", "word": "review", "meaning": "복습하다; 비평하다; 복습; 비평"}, {"id": 371, "day": 13, "type": "headword", "word": "explain", "meaning": "설명하다"}, {"id": 372, "day": 13, "type": "headword", "word": "knowledge", "meaning": "지식"}, {"id": 373, "day": 13, "type": "headword", "word": "grade", "meaning": "성적; 등급; 학년"}, {"id": 374, "day": 13, "type": "headword", "word": "mark", "meaning": "점수; 표시; 채점하다; 표시하다"}, {"id": 375, "day": 13, "type": "headword", "word": "effort", "meaning": "노력, 수고"}, {"id": 376, "day": 13, "type": "headword", "word": "fail", "meaning": "(시험에) 떨어지다; 실패하다"}, {"id": 377, "day": 13, "type": "headword", "word": "mistake", "meaning": "실수, 잘못; 실수하다"}, {"id": 378, "day": 13, "type": "headword", "word": "achieve", "meaning": "달성하다, 성취하다"}, {"id": 379, "day": 13, "type": "headword", "word": "award", "meaning": "상; 수여하다"}, {"id": 380, "day": 13, "type": "headword", "word": "acknowledge", "meaning": "인정하다"}, {"id": 381, "day": 13, "type": "headword", "word": "master", "meaning": "거장; 주인; 석사; 숙달하다"}, {"id": 382, "day": 13, "type": "headword", "word": "graduate", "meaning": "졸업하다; 졸업생"}, {"id": 383, "day": 13, "type": "headword", "word": "academy", "meaning": "학원, 전문학교; 학회"}, {"id": 384, "day": 13, "type": "headword", "word": "principal", "meaning": "교장, (단체의) 장; 주요한"}, {"id": 385, "day": 13, "type": "headword", "word": "consult", "meaning": "조언을 구하다, 상담하다"}, {"id": 386, "day": 13, "type": "headword", "word": "counsel", "meaning": "상담하다, 조언하다; 상담; 조언"}, {"id": 387, "day": 13, "type": "headword", "word": "locker", "meaning": "사물함"}, {"id": 388, "day": 13, "type": "headword", "word": "auditorium", "meaning": "강당; 객석"}, {"id": 389, "day": 13, "type": "headword", "word": "category", "meaning": "부문, 범주"}, {"id": 390, "day": 13, "type": "headword", "word": "chart", "meaning": "도표"}, {"id": 391, "day": 14, "type": "headword", "word": "company", "meaning": "회사; 동료; 동반"}, {"id": 392, "day": 14, "type": "headword", "word": "task", "meaning": "일, 과업"}, {"id": 393, "day": 14, "type": "headword", "word": "duty", "meaning": "근무, 임무; 의무"}, {"id": 394, "day": 14, "type": "headword", "word": "career", "meaning": "직업; 경력"}, {"id": 395, "day": 14, "type": "headword", "word": "business", "meaning": "사업, 일; 기업"}, {"id": 396, "day": 14, "type": "headword", "word": "skill", "meaning": "기술; 솜씨"}, {"id": 397, "day": 14, "type": "headword", "word": "lead", "meaning": "이끌다; ~의 선두에 서다"}, {"id": 398, "day": 14, "type": "headword", "word": "prepare", "meaning": "준비하다"}, {"id": 399, "day": 14, "type": "headword", "word": "client", "meaning": "의뢰인, 고객"}, {"id": 400, "day": 14, "type": "headword", "word": "appointment", "meaning": "약속, 예약; 임명"}, {"id": 401, "day": 14, "type": "headword", "word": "interview", "meaning": "면접, 인터뷰; 면접하다"}, {"id": 402, "day": 14, "type": "headword", "word": "detail", "meaning": "상세, 세부 사항"}, {"id": 403, "day": 14, "type": "headword", "word": "employ", "meaning": "고용하다; (수단·기술 등을) 이용하다"}, {"id": 404, "day": 14, "type": "headword", "word": "fire", "meaning": "해고하다; 불을 붙이다; 화재"}, {"id": 405, "day": 14, "type": "headword", "word": "quit", "meaning": "그만두다, 중지하다"}, {"id": 406, "day": 14, "type": "headword", "word": "process", "meaning": "과정, 절차; 처리하다"}, {"id": 407, "day": 14, "type": "headword", "word": "operate", "meaning": "작동[조종]하다; 운영하다"}, {"id": 408, "day": 14, "type": "headword", "word": "manage", "meaning": "관리하다, 운영하다"}, {"id": 409, "day": 14, "type": "headword", "word": "document", "meaning": "서류, 문서"}, {"id": 410, "day": 14, "type": "headword", "word": "report", "meaning": "보고(서); 보도; 알리다; 보고하다"}, {"id": 411, "day": 14, "type": "headword", "word": "record", "meaning": "기록하다; 녹음하다; 기록; 음반"}, {"id": 412, "day": 14, "type": "headword", "word": "print", "meaning": "인쇄하다; 출판하다; 인쇄(물)"}, {"id": 413, "day": 14, "type": "headword", "word": "copy", "meaning": "복사하다, 베끼다; 복사본"}, {"id": 414, "day": 14, "type": "headword", "word": "photocopy", "meaning": "사진 복사; 사진 복사하다"}, {"id": 415, "day": 14, "type": "headword", "word": "launch", "meaning": "시작하다, 출시하다"}, {"id": 416, "day": 14, "type": "headword", "word": "boss", "meaning": "상사; 우두머리, 사장"}, {"id": 417, "day": 14, "type": "headword", "word": "chief", "meaning": "(단체의) 장, 우두머리; 최고의; 주된"}, {"id": 418, "day": 14, "type": "headword", "word": "envelope", "meaning": "봉투"}, {"id": 419, "day": 14, "type": "headword", "word": "salary", "meaning": "급여"}, {"id": 420, "day": 14, "type": "headword", "word": "stationery", "meaning": "필기도구; 문방구"}, {"id": 421, "day": 15, "type": "headword", "word": "traffic", "meaning": "교통(량), 차량"}, {"id": 422, "day": 15, "type": "headword", "word": "signal", "meaning": "신호; 신호를 보내다"}, {"id": 423, "day": 15, "type": "headword", "word": "sign", "meaning": "표지판, 신호; 기호; 서명하다"}, {"id": 424, "day": 15, "type": "headword", "word": "speed", "meaning": "속도, 속력"}, {"id": 425, "day": 15, "type": "headword", "word": "block", "meaning": "(도시의) 블록, 구역; 장애물; 막다"}, {"id": 426, "day": 15, "type": "headword", "word": "cross", "meaning": "건너다, 가로지르다; X표; 십자가"}, {"id": 427, "day": 15, "type": "headword", "word": "path", "meaning": "(작은) 길, 오솔길, 경로"}, {"id": 428, "day": 15, "type": "headword", "word": "route", "meaning": "길, 경로, 항로"}, {"id": 429, "day": 15, "type": "headword", "word": "avenue", "meaning": "~가(街), 대로, 가로수 길"}, {"id": 430, "day": 15, "type": "headword", "word": "deliver", "meaning": "배달하다, 전하다"}, {"id": 431, "day": 15, "type": "headword", "word": "convenient", "meaning": "편리한"}, {"id": 432, "day": 15, "type": "headword", "word": "careful", "meaning": "조심하는, 주의 깊은"}, {"id": 433, "day": 15, "type": "headword", "word": "transport", "meaning": "수송[운송]하다; 교통(수단), 수송 (기관)"}, {"id": 434, "day": 15, "type": "headword", "word": "transportation", "meaning": "교통(수단), 수송 (기관)"}, {"id": 435, "day": 15, "type": "headword", "word": "transfer", "meaning": "갈아타다; 환승, 이동"}, {"id": 436, "day": 15, "type": "headword", "word": "fare", "meaning": "(교통) 요금, 운임"}, {"id": 437, "day": 15, "type": "headword", "word": "fee", "meaning": "요금; 수수료; 수업료"}, {"id": 438, "day": 15, "type": "headword", "word": "passenger", "meaning": "승객"}, {"id": 439, "day": 15, "type": "headword", "word": "wheel", "meaning": "바퀴; 핸들"}, {"id": 440, "day": 15, "type": "headword", "word": "curve", "meaning": "커브, 곡선; 구부러지다"}, {"id": 441, "day": 15, "type": "headword", "word": "sidewalk", "meaning": "인도, 보도"}, {"id": 442, "day": 15, "type": "headword", "word": "bump", "meaning": "부딪치다; 충돌"}, {"id": 443, "day": 15, "type": "headword", "word": "rough", "meaning": "거친, 힘든; 대강의"}, {"id": 444, "day": 15, "type": "headword", "word": "cycle", "meaning": "자전거를 타다; 자전거; 주기"}, {"id": 445, "day": 15, "type": "headword", "word": "fasten", "meaning": "매다, 잠그다"}, {"id": 446, "day": 15, "type": "headword", "word": "rail", "meaning": "(철도의) 레일; 기차"}, {"id": 447, "day": 15, "type": "headword", "word": "fence", "meaning": "울타리, 담"}, {"id": 448, "day": 15, "type": "headword", "word": "broad", "meaning": "넓은, 광대한"}, {"id": 449, "day": 15, "type": "headword", "word": "connect", "meaning": "연결하다, 잇다"}, {"id": 450, "day": 15, "type": "headword", "word": "row", "meaning": "열, 줄; 노 젓기; 배를 젓다"}, {"id": 451, "day": 16, "type": "headword", "word": "possible", "meaning": "가능한"}, {"id": 452, "day": 16, "type": "headword", "word": "asleep", "meaning": "잠이 든"}, {"id": 453, "day": 16, "type": "headword", "word": "satisfy", "meaning": "만족시키다"}, {"id": 454, "day": 16, "type": "headword", "word": "complete", "meaning": "완전한; 완료하다"}, {"id": 455, "day": 16, "type": "headword", "word": "empty", "meaning": "비어 있는; 비우다"}, {"id": 456, "day": 16, "type": "headword", "word": "fortunately", "meaning": "다행스럽게도"}, {"id": 457, "day": 16, "type": "headword", "word": "able", "meaning": "~할 수 있는"}, {"id": 458, "day": 16, "type": "headword", "word": "certain", "meaning": "확실한, 확신하는; 특정한"}, {"id": 459, "day": 16, "type": "headword", "word": "exist", "meaning": "존재하다, (~에) 있다"}, {"id": 460, "day": 16, "type": "headword", "word": "appropriate", "meaning": "적절한, 적당한"}, {"id": 461, "day": 16, "type": "headword", "word": "alike", "meaning": "비슷한; 비슷하게"}, {"id": 462, "day": 16, "type": "headword", "word": "unlike", "meaning": "~와 다른, ~와는 달리"}, {"id": 463, "day": 16, "type": "headword", "word": "alive", "meaning": "살아 있는"}, {"id": 464, "day": 16, "type": "headword", "word": "immediate", "meaning": "즉각적인"}, {"id": 465, "day": 16, "type": "headword", "word": "gradually", "meaning": "점차적으로, 서서히"}, {"id": 466, "day": 16, "type": "headword", "word": "basic", "meaning": "기본적인, 기초의"}, {"id": 467, "day": 16, "type": "headword", "word": "brief", "meaning": "짧은, 간단한"}, {"id": 468, "day": 16, "type": "headword", "word": "overweight", "meaning": "과체중의, 중량 초과의"}, {"id": 469, "day": 16, "type": "headword", "word": "state", "meaning": "상태; 주(州); 진술하다"}, {"id": 470, "day": 16, "type": "headword", "word": "situation", "meaning": "상황, 상태; 위치"}, {"id": 471, "day": 16, "type": "headword", "word": "colorful", "meaning": "다채로운, 형형색색의"}, {"id": 472, "day": 16, "type": "headword", "word": "wooden", "meaning": "나무로 된, 목재의"}, {"id": 473, "day": 16, "type": "headword", "word": "artificial", "meaning": "인공의"}, {"id": 474, "day": 16, "type": "headword", "word": "intelligent", "meaning": "지능이 있는, 총명한"}, {"id": 475, "day": 16, "type": "headword", "word": "describe", "meaning": "묘사하다"}, {"id": 476, "day": 16, "type": "headword", "word": "pile", "meaning": "더미; 쌓아 올리다"}, {"id": 477, "day": 16, "type": "headword", "word": "giant", "meaning": "거대한; 거인"}, {"id": 478, "day": 16, "type": "headword", "word": "smooth", "meaning": "매끄러운"}, {"id": 479, "day": 16, "type": "headword", "word": "firm", "meaning": "굳은, 단단한; 회사"}, {"id": 480, "day": 16, "type": "headword", "word": "attractive", "meaning": "마음을 끄는, 매력적인"}, {"id": 481, "day": 17, "type": "headword", "word": "enough", "meaning": "충분한; 충분히"}, {"id": 482, "day": 17, "type": "headword", "word": "piece", "meaning": "조각, 한 부분"}, {"id": 483, "day": 17, "type": "headword", "word": "several", "meaning": "몇몇의, 여러 가지의"}, {"id": 484, "day": 17, "type": "headword", "word": "plenty", "meaning": "많음, 충분"}, {"id": 485, "day": 17, "type": "headword", "word": "average", "meaning": "평균의; 보통의; 평균"}, {"id": 486, "day": 17, "type": "headword", "word": "count", "meaning": "세다, 계산하다"}, {"id": 487, "day": 17, "type": "headword", "word": "half", "meaning": "반, 절반; 절반의"}, {"id": 488, "day": 17, "type": "headword", "word": "single", "meaning": "단 하나의"}, {"id": 489, "day": 17, "type": "headword", "word": "per", "meaning": "~당, ~마다"}, {"id": 490, "day": 17, "type": "headword", "word": "equal", "meaning": "같은, 동일한; ~와 같다"}, {"id": 491, "day": 17, "type": "headword", "word": "volume", "meaning": "양; (책의) 권; 음량"}, {"id": 492, "day": 17, "type": "headword", "word": "quality", "meaning": "질; 양질; 자질"}, {"id": 493, "day": 17, "type": "headword", "word": "divide", "meaning": "나누다, 분리하다"}, {"id": 494, "day": 17, "type": "headword", "word": "multiply", "meaning": "곱하다; 증가하다, 증가시키다"}, {"id": 495, "day": 17, "type": "headword", "word": "balance", "meaning": "균형; 균형을 잡다"}, {"id": 496, "day": 17, "type": "headword", "word": "total", "meaning": "전체의, 총 ~; 합계, 총액"}, {"id": 497, "day": 17, "type": "headword", "word": "whole", "meaning": "전체의, 모든; 전체, 전부"}, {"id": 498, "day": 17, "type": "headword", "word": "exactly", "meaning": "정확히, 바로"}, {"id": 499, "day": 17, "type": "headword", "word": "double", "meaning": "두 배의; 두 배로 되다"}, {"id": 500, "day": 17, "type": "headword", "word": "quite", "meaning": "꽤, 상당히; 완전히"}, {"id": 501, "day": 17, "type": "headword", "word": "entire", "meaning": "전체의, 완전한"}, {"id": 502, "day": 17, "type": "headword", "word": "major", "meaning": "큰 쪽의, 주요한; 전공"}, {"id": 503, "day": 17, "type": "headword", "word": "weigh", "meaning": "무게가 ~이다, 무게를 달다"}, {"id": 504, "day": 17, "type": "headword", "word": "rate", "meaning": "비율; 요금; 속도; 평가하다"}, {"id": 505, "day": 17, "type": "headword", "word": "degree", "meaning": "정도, 등급; (온도의) 도; 학위"}, {"id": 506, "day": 17, "type": "headword", "word": "figure", "meaning": "수치; 모양; 인물; ~라고 생각하다"}, {"id": 507, "day": 17, "type": "headword", "word": "extra", "meaning": "추가의, 여분의"}, {"id": 508, "day": 17, "type": "headword", "word": "tiny", "meaning": "아주 작은"}, {"id": 509, "day": 17, "type": "headword", "word": "modest", "meaning": "그다지 크지 않은; 겸손한"}, {"id": 510, "day": 17, "type": "headword", "word": "rarely", "meaning": "좀처럼 ~하지 않는"}, {"id": 511, "day": 18, "type": "headword", "word": "moment", "meaning": "순간; 잠깐"}, {"id": 512, "day": 18, "type": "headword", "word": "someday", "meaning": "(미래의) 언젠가, 훗날"}, {"id": 513, "day": 18, "type": "headword", "word": "anytime", "meaning": "언제든지, 언제나"}, {"id": 514, "day": 18, "type": "headword", "word": "sometime", "meaning": "(미래의) 언젠가; (과거의) 어떤 때"}, {"id": 515, "day": 18, "type": "headword", "word": "period", "meaning": "기간, 시기; 시대"}, {"id": 516, "day": 18, "type": "headword", "word": "dawn", "meaning": "새벽, 동틀 녘"}, {"id": 517, "day": 18, "type": "headword", "word": "daytime", "meaning": "낮, 주간"}, {"id": 518, "day": 18, "type": "headword", "word": "afterward", "meaning": "후에, 나중에"}, {"id": 519, "day": 18, "type": "headword", "word": "within", "meaning": "~ 이내에"}, {"id": 520, "day": 18, "type": "headword", "word": "lately", "meaning": "최근에, 요즈음"}, {"id": 521, "day": 18, "type": "headword", "word": "lastly", "meaning": "마지막으로"}, {"id": 522, "day": 18, "type": "headword", "word": "follow", "meaning": "따라가다; 따르다"}, {"id": 523, "day": 18, "type": "headword", "word": "bottom", "meaning": "맨 아랫부분, 바닥; 기초"}, {"id": 524, "day": 18, "type": "headword", "word": "base", "meaning": "가장 밑 부분; 토대, 기초"}, {"id": 525, "day": 18, "type": "headword", "word": "straight", "meaning": "똑바로; 곧장; 곧은, 똑바른"}, {"id": 526, "day": 18, "type": "headword", "word": "beside", "meaning": "~의 옆에"}, {"id": 527, "day": 18, "type": "headword", "word": "opposite", "meaning": "~의 맞은편에; 맞은편의; 정반대의"}, {"id": 528, "day": 18, "type": "headword", "word": "below", "meaning": "~보다 아래에; 아래에"}, {"id": 529, "day": 18, "type": "headword", "word": "position", "meaning": "위치; 입장; 지위"}, {"id": 530, "day": 18, "type": "headword", "word": "distance", "meaning": "거리, 간격"}, {"id": 531, "day": 18, "type": "headword", "word": "toward", "meaning": "~ 쪽으로, ~을 향하여"}, {"id": 532, "day": 18, "type": "headword", "word": "forward", "meaning": "앞으로"}, {"id": 533, "day": 18, "type": "headword", "word": "backward", "meaning": "뒤쪽으로; 거꾸로"}, {"id": 534, "day": 18, "type": "headword", "word": "apart", "meaning": "떨어져"}, {"id": 535, "day": 18, "type": "headword", "word": "location", "meaning": "위치, 장소"}, {"id": 536, "day": 18, "type": "headword", "word": "compass", "meaning": "나침반"}, {"id": 537, "day": 18, "type": "headword", "word": "eastern", "meaning": "동쪽의, 동양의"}, {"id": 538, "day": 18, "type": "headword", "word": "western", "meaning": "서쪽의, 서양의"}, {"id": 539, "day": 18, "type": "headword", "word": "southern", "meaning": "남쪽의, 남부의"}, {"id": 540, "day": 18, "type": "headword", "word": "northern", "meaning": "북쪽의, 북부의"}, {"id": 541, "day": 19, "type": "headword", "word": "journey", "meaning": "여행, 여정"}, {"id": 542, "day": 19, "type": "headword", "word": "tourist", "meaning": "관광객, 여행자"}, {"id": 543, "day": 19, "type": "headword", "word": "recommend", "meaning": "추천하다, 권하다"}, {"id": 544, "day": 19, "type": "headword", "word": "foreign", "meaning": "외국의"}, {"id": 545, "day": 19, "type": "headword", "word": "memory", "meaning": "기억, 추억; 기억력"}, {"id": 546, "day": 19, "type": "headword", "word": "seat", "meaning": "좌석, 자리; 앉히다"}, {"id": 547, "day": 19, "type": "headword", "word": "ticket", "meaning": "표, 승차권, 입장권"}, {"id": 548, "day": 19, "type": "headword", "word": "apply", "meaning": "신청하다, 지원하다; 적용하다"}, {"id": 549, "day": 19, "type": "headword", "word": "view", "meaning": "견해; 전망, 경관; 시야"}, {"id": 550, "day": 19, "type": "headword", "word": "scenery", "meaning": "경치, 풍경"}, {"id": 551, "day": 19, "type": "headword", "word": "landscape", "meaning": "풍경, 경관; 풍경화"}, {"id": 552, "day": 19, "type": "headword", "word": "adventure", "meaning": "모험"}, {"id": 553, "day": 19, "type": "headword", "word": "tip", "meaning": "팁; 조언, 정보; 끝"}, {"id": 554, "day": 19, "type": "headword", "word": "outdoor", "meaning": "옥외의, 야외의"}, {"id": 555, "day": 19, "type": "headword", "word": "abroad", "meaning": "해외에, 해외로"}, {"id": 556, "day": 19, "type": "headword", "word": "destination", "meaning": "목적지, 행선지"}, {"id": 557, "day": 19, "type": "headword", "word": "landmark", "meaning": "주요 지형지물, 랜드마크"}, {"id": 558, "day": 19, "type": "headword", "word": "impressive", "meaning": "인상적인, 감명 깊은"}, {"id": 559, "day": 19, "type": "headword", "word": "reservation", "meaning": "예약"}, {"id": 560, "day": 19, "type": "headword", "word": "available", "meaning": "이용할 수 있는"}, {"id": 561, "day": 19, "type": "headword", "word": "cancel", "meaning": "취소하다"}, {"id": 562, "day": 19, "type": "headword", "word": "passport", "meaning": "여권"}, {"id": 563, "day": 19, "type": "headword", "word": "flight", "meaning": "비행; 비행기 여행; 항공편"}, {"id": 564, "day": 19, "type": "headword", "word": "depart", "meaning": "출발하다, 떠나다"}, {"id": 565, "day": 19, "type": "headword", "word": "delay", "meaning": "미루다, 연기하다; 지연, 지체"}, {"id": 566, "day": 19, "type": "headword", "word": "baggage", "meaning": "수하물, 짐"}, {"id": 567, "day": 19, "type": "headword", "word": "pleasure", "meaning": "즐거움, 기쁨"}, {"id": 568, "day": 19, "type": "headword", "word": "parade", "meaning": "행진, 퍼레이드; 행진하다"}, {"id": 569, "day": 19, "type": "headword", "word": "sightseeing", "meaning": "관광, 유람"}, {"id": 570, "day": 19, "type": "headword", "word": "parasol", "meaning": "파라솔; 양산"}, {"id": 571, "day": 20, "type": "headword", "word": "match", "meaning": "경기, 시합; 어울리다"}, {"id": 572, "day": 20, "type": "headword", "word": "race", "meaning": "경주; 인종; 경주하다"}, {"id": 573, "day": 20, "type": "headword", "word": "track", "meaning": "경주로, 트랙; 선로; 길"}, {"id": 574, "day": 20, "type": "headword", "word": "relay", "meaning": "계주, 릴레이 경주"}, {"id": 575, "day": 20, "type": "headword", "word": "cheer", "meaning": "환호하다; 응원하다; 환호"}, {"id": 576, "day": 20, "type": "headword", "word": "throw", "meaning": "던지다"}, {"id": 577, "day": 20, "type": "headword", "word": "chance", "meaning": "기회; 가능성; 우연"}, {"id": 578, "day": 20, "type": "headword", "word": "league", "meaning": "(스포츠 경기의) 리그; 연맹"}, {"id": 579, "day": 20, "type": "headword", "word": "competition", "meaning": "대회, 시합; 경쟁"}, {"id": 580, "day": 20, "type": "headword", "word": "fair", "meaning": "공정한, 공평한; 박람회"}, {"id": 581, "day": 20, "type": "headword", "word": "gym", "meaning": "체육관; 체육"}, {"id": 582, "day": 20, "type": "headword", "word": "strength", "meaning": "힘, 체력; 강점"}, {"id": 583, "day": 20, "type": "headword", "word": "beat", "meaning": "이기다; 두드리다; 박동; 박자"}, {"id": 584, "day": 20, "type": "headword", "word": "strike", "meaning": "치다, 부딪치다; (공 등을) 차다; 치기"}, {"id": 585, "day": 20, "type": "headword", "word": "medal", "meaning": "메달, 훈장"}, {"id": 586, "day": 20, "type": "headword", "word": "coach", "meaning": "코치; 지도하다"}, {"id": 587, "day": 20, "type": "headword", "word": "stretch", "meaning": "(팔, 다리를) 뻗다; 늘이다"}, {"id": 588, "day": 20, "type": "headword", "word": "challenge", "meaning": "도전하다; 도전; 난제"}, {"id": 589, "day": 20, "type": "headword", "word": "defend", "meaning": "방어하다, 수비하다"}, {"id": 590, "day": 20, "type": "headword", "word": "uniform", "meaning": "제복, 유니폼"}, {"id": 591, "day": 20, "type": "headword", "word": "bet", "meaning": "돈을 걸다; 확신하다; 내기"}, {"id": 592, "day": 20, "type": "headword", "word": "muscle", "meaning": "근육"}, {"id": 593, "day": 20, "type": "headword", "word": "victory", "meaning": "승리"}, {"id": 594, "day": 20, "type": "headword", "word": "champion", "meaning": "우승자, 챔피언"}, {"id": 595, "day": 20, "type": "headword", "word": "rank", "meaning": "(순위 등을) 매기다; 계급; 지위"}, {"id": 596, "day": 20, "type": "headword", "word": "referee", "meaning": "심판"}, {"id": 597, "day": 20, "type": "headword", "word": "captain", "meaning": "주장; 선장; 기장"}, {"id": 598, "day": 20, "type": "headword", "word": "sweat", "meaning": "땀을 흘리다; 땀"}, {"id": 599, "day": 20, "type": "headword", "word": "shot", "meaning": "슛; 발사"}, {"id": 600, "day": 20, "type": "headword", "word": "surf", "meaning": "파도타기를 하다; 인터넷을 검색하다"}, {"id": 601, "day": 21, "type": "headword", "word": "event", "meaning": "행사; 사건; 한 경기"}, {"id": 602, "day": 21, "type": "headword", "word": "crowded", "meaning": "붐비는, 혼잡한"}, {"id": 603, "day": 21, "type": "headword", "word": "festival", "meaning": "축제"}, {"id": 604, "day": 21, "type": "headword", "word": "contest", "meaning": "대회, 시합"}, {"id": 605, "day": 21, "type": "headword", "word": "information", "meaning": "정보"}, {"id": 606, "day": 21, "type": "headword", "word": "flag", "meaning": "깃발, 기"}, {"id": 607, "day": 21, "type": "headword", "word": "congratulation", "meaning": "(pl.) 축하해; 축하"}, {"id": 608, "day": 21, "type": "headword", "word": "celebrate", "meaning": "기념하다, 축하하다"}, {"id": 609, "day": 21, "type": "headword", "word": "ceremony", "meaning": "의식, 식"}, {"id": 610, "day": 21, "type": "headword", "word": "anniversary", "meaning": "기념일"}, {"id": 611, "day": 21, "type": "headword", "word": "present", "meaning": "선물; 현재; 현재의; 참석한; 주다, 나타내다"}, {"id": 612, "day": 21, "type": "headword", "word": "continue", "meaning": "계속하다; 계속되다"}, {"id": 613, "day": 21, "type": "headword", "word": "project", "meaning": "과제; 계획"}, {"id": 614, "day": 21, "type": "headword", "word": "presentation", "meaning": "발표"}, {"id": 615, "day": 21, "type": "headword", "word": "represent", "meaning": "나타내다, 보여주다; 대표하다"}, {"id": 616, "day": 21, "type": "headword", "word": "wonder", "meaning": "궁금하다; 경탄"}, {"id": 617, "day": 21, "type": "headword", "word": "trick", "meaning": "묘기; 속임수; 장난; 속이다"}, {"id": 618, "day": 21, "type": "headword", "word": "participate", "meaning": "참가하다"}, {"id": 619, "day": 21, "type": "headword", "word": "decorate", "meaning": "장식하다, 꾸미다"}, {"id": 620, "day": 21, "type": "headword", "word": "board", "meaning": "게시판; 판자; 탑승하다; 하숙하다"}, {"id": 621, "day": 21, "type": "headword", "word": "attention", "meaning": "주목, 주의"}, {"id": 622, "day": 21, "type": "headword", "word": "notice", "meaning": "공고문; 주목; 알아차리다"}, {"id": 623, "day": 21, "type": "headword", "word": "audition", "meaning": "오디션; 오디션을 보다"}, {"id": 624, "day": 21, "type": "headword", "word": "firework", "meaning": "(pl.) 불꽃놀이; 폭죽"}, {"id": 625, "day": 21, "type": "headword", "word": "purpose", "meaning": "목적; 의도"}, {"id": 626, "day": 21, "type": "headword", "word": "schedule", "meaning": "일정, 스케줄"}, {"id": 627, "day": 21, "type": "headword", "word": "invitation", "meaning": "초대; 초대장"}, {"id": 628, "day": 21, "type": "headword", "word": "host", "meaning": "주최하다; 주인, 진행자"}, {"id": 629, "day": 21, "type": "headword", "word": "message", "meaning": "메시지"}, {"id": 630, "day": 21, "type": "headword", "word": "successful", "meaning": "성공적인, 성공한"}, {"id": 631, "day": 22, "type": "headword", "word": "interest", "meaning": "흥미, 관심; 이자, 이익; ~의 관심을 끌다"}, {"id": 632, "day": 22, "type": "headword", "word": "draw", "meaning": "그리다; 끌어당기다"}, {"id": 633, "day": 22, "type": "headword", "word": "picture", "meaning": "사진; 그림"}, {"id": 634, "day": 22, "type": "headword", "word": "animation", "meaning": "애니메이션, 만화 영화"}, {"id": 635, "day": 22, "type": "headword", "word": "comic", "meaning": "웃기는; 희극의; 만화책"}, {"id": 636, "day": 22, "type": "headword", "word": "magic", "meaning": "마술, 마법; 마술의, 마법의"}, {"id": 637, "day": 22, "type": "headword", "word": "collect", "meaning": "모으다, 수집하다"}, {"id": 638, "day": 22, "type": "headword", "word": "gather", "meaning": "모이다, 모으다"}, {"id": 639, "day": 22, "type": "headword", "word": "hike", "meaning": "하이킹하다; 하이킹, 도보 여행"}, {"id": 640, "day": 22, "type": "headword", "word": "chess", "meaning": "체스"}, {"id": 641, "day": 22, "type": "headword", "word": "fix", "meaning": "수리하다; 고정시키다"}, {"id": 642, "day": 22, "type": "headword", "word": "habit", "meaning": "습관, 버릇"}, {"id": 643, "day": 22, "type": "headword", "word": "theater", "meaning": "극장"}, {"id": 644, "day": 22, "type": "headword", "word": "cinema", "meaning": "영화관; 영화"}, {"id": 645, "day": 22, "type": "headword", "word": "film", "meaning": "영화; 필름; 촬영하다"}, {"id": 646, "day": 22, "type": "headword", "word": "puzzle", "meaning": "퍼즐; 수수께끼; 당황하게 하다"}, {"id": 647, "day": 22, "type": "headword", "word": "riddle", "meaning": "수수께끼"}, {"id": 648, "day": 22, "type": "headword", "word": "amusement", "meaning": "재미; 오락"}, {"id": 649, "day": 22, "type": "headword", "word": "anywhere", "meaning": "어디에서도; 어디든지"}, {"id": 650, "day": 22, "type": "headword", "word": "sail", "meaning": "항해하다; 돛; 항해"}, {"id": 651, "day": 22, "type": "headword", "word": "shell", "meaning": "조개껍데기; 껍질"}, {"id": 652, "day": 22, "type": "headword", "word": "knit", "meaning": "(옷 등을) 뜨다, 뜨개질하다"}, {"id": 653, "day": 22, "type": "headword", "word": "blanket", "meaning": "담요"}, {"id": 654, "day": 22, "type": "headword", "word": "pedal", "meaning": "페달을 밟다; 페달"}, {"id": 655, "day": 22, "type": "headword", "word": "relax", "meaning": "휴식을 취하다; 편하게 하다"}, {"id": 656, "day": 22, "type": "headword", "word": "leisure", "meaning": "여가"}, {"id": 657, "day": 22, "type": "headword", "word": "swing", "meaning": "그네; 흔들리다"}, {"id": 658, "day": 22, "type": "headword", "word": "slide", "meaning": "미끄럼틀; 미끄러지다"}, {"id": 659, "day": 22, "type": "headword", "word": "aquarium", "meaning": "수족관"}, {"id": 660, "day": 22, "type": "headword", "word": "circus", "meaning": "서커스"}, {"id": 661, "day": 23, "type": "headword", "word": "culture", "meaning": "문화"}, {"id": 662, "day": 23, "type": "headword", "word": "happen", "meaning": "일어나다, 발생하다"}, {"id": 663, "day": 23, "type": "headword", "word": "public", "meaning": "대중의; 공공의; 대중"}, {"id": 664, "day": 23, "type": "headword", "word": "popular", "meaning": "인기 있는; 대중적인"}, {"id": 665, "day": 23, "type": "headword", "word": "harmony", "meaning": "조화, 화합"}, {"id": 666, "day": 23, "type": "headword", "word": "create", "meaning": "창작하다, 창조하다"}, {"id": 667, "day": 23, "type": "headword", "word": "artwork", "meaning": "예술품, 미술품"}, {"id": 668, "day": 23, "type": "headword", "word": "exhibition", "meaning": "전시회, 전시"}, {"id": 669, "day": 23, "type": "headword", "word": "performance", "meaning": "공연; 수행; 성과"}, {"id": 670, "day": 23, "type": "headword", "word": "stage", "meaning": "무대; 단계"}, {"id": 671, "day": 23, "type": "headword", "word": "talent", "meaning": "재능, 재주"}, {"id": 672, "day": 23, "type": "headword", "word": "prize", "meaning": "상"}, {"id": 673, "day": 23, "type": "headword", "word": "theme", "meaning": "주제, 테마"}, {"id": 674, "day": 23, "type": "headword", "word": "opera", "meaning": "오페라, 가극"}, {"id": 675, "day": 23, "type": "headword", "word": "rhythm", "meaning": "리듬, 율동"}, {"id": 676, "day": 23, "type": "headword", "word": "classic", "meaning": "고전적인; 일류의"}, {"id": 677, "day": 23, "type": "headword", "word": "classical", "meaning": "(음악이) 클래식의, 고전파의"}, {"id": 678, "day": 23, "type": "headword", "word": "folk", "meaning": "민속의; (pl.) 사람들"}, {"id": 679, "day": 23, "type": "headword", "word": "brush", "meaning": "붓; 솔질하다"}, {"id": 680, "day": 23, "type": "headword", "word": "well-known", "meaning": "잘 알려진, 유명한"}, {"id": 681, "day": 23, "type": "headword", "word": "statue", "meaning": "조각상"}, {"id": 682, "day": 23, "type": "headword", "word": "impress", "meaning": "감명을 주다, 깊은 인상을 주다"}, {"id": 683, "day": 23, "type": "headword", "word": "appreciate", "meaning": "감상하다, 인식하다; 고마워하다"}, {"id": 684, "day": 23, "type": "headword", "word": "gallery", "meaning": "화랑, 미술관"}, {"id": 685, "day": 23, "type": "headword", "word": "background", "meaning": "배경"}, {"id": 686, "day": 23, "type": "headword", "word": "portrait", "meaning": "초상화"}, {"id": 687, "day": 23, "type": "headword", "word": "celebrity", "meaning": "유명 인사; 명성"}, {"id": 688, "day": 23, "type": "headword", "word": "fantasy", "meaning": "공상, 상상"}, {"id": 689, "day": 23, "type": "headword", "word": "humor", "meaning": "유머, 익살"}, {"id": 690, "day": 23, "type": "headword", "word": "comedy", "meaning": "코미디, 희극"}, {"id": 691, "day": 24, "type": "headword", "word": "character", "meaning": "등장인물; 성격; 문자"}, {"id": 692, "day": 24, "type": "headword", "word": "include", "meaning": "포함하다"}, {"id": 693, "day": 24, "type": "headword", "word": "difficulty", "meaning": "어려움; 곤란, 곤경"}, {"id": 694, "day": 24, "type": "headword", "word": "trouble", "meaning": "어려움, 문제; 괴롭히다"}, {"id": 695, "day": 24, "type": "headword", "word": "actually", "meaning": "실제로, 사실은"}, {"id": 696, "day": 24, "type": "headword", "word": "probably", "meaning": "아마도"}, {"id": 697, "day": 24, "type": "headword", "word": "suddenly", "meaning": "갑자기"}, {"id": 698, "day": 24, "type": "headword", "word": "novel", "meaning": "소설"}, {"id": 699, "day": 24, "type": "headword", "word": "fiction", "meaning": "소설; 허구"}, {"id": 700, "day": 24, "type": "headword", "word": "truth", "meaning": "진실, 사실"}, {"id": 701, "day": 24, "type": "headword", "word": "fable", "meaning": "우화"}, {"id": 702, "day": 24, "type": "headword", "word": "publish", "meaning": "출판하다; 게재하다"}, {"id": 703, "day": 24, "type": "headword", "word": "edit", "meaning": "편집하다; 교정하다"}, {"id": 704, "day": 24, "type": "headword", "word": "courage", "meaning": "용기"}, {"id": 705, "day": 24, "type": "headword", "word": "scene", "meaning": "장면; 현장"}, {"id": 706, "day": 24, "type": "headword", "word": "common", "meaning": "보통의; 흔한; 공통의"}, {"id": 707, "day": 24, "type": "headword", "word": "text", "meaning": "본문; 글; 문자를 보내다"}, {"id": 708, "day": 24, "type": "headword", "word": "subject", "meaning": "주제; 학과; 대상"}, {"id": 709, "day": 24, "type": "headword", "word": "poem", "meaning": "시"}, {"id": 710, "day": 24, "type": "headword", "word": "literature", "meaning": "문학; 문헌"}, {"id": 711, "day": 24, "type": "headword", "word": "tragedy", "meaning": "비극"}, {"id": 712, "day": 24, "type": "headword", "word": "biography", "meaning": "전기"}, {"id": 713, "day": 24, "type": "headword", "word": "mystery", "meaning": "추리 소설; 불가사의, 수수께끼"}, {"id": 714, "day": 24, "type": "headword", "word": "monster", "meaning": "괴물"}, {"id": 715, "day": 24, "type": "headword", "word": "excellent", "meaning": "훌륭한, 탁월한"}, {"id": 716, "day": 24, "type": "headword", "word": "tale", "meaning": "이야기"}, {"id": 717, "day": 24, "type": "headword", "word": "meaning", "meaning": "의미, 뜻"}, {"id": 718, "day": 24, "type": "headword", "word": "narrator", "meaning": "화자, 이야기하는 사람"}, {"id": 719, "day": 24, "type": "headword", "word": "catalog", "meaning": "카탈로그, (상품 등의) 목록"}, {"id": 720, "day": 24, "type": "headword", "word": "sheet", "meaning": "(종이) 한 장; (침대 등의) 시트"}, {"id": 721, "day": 25, "type": "headword", "word": "advice", "meaning": "충고, 조언"}, {"id": 722, "day": 25, "type": "headword", "word": "stress", "meaning": "스트레스; 긴장; 스트레스를 받다"}, {"id": 723, "day": 25, "type": "headword", "word": "condition", "meaning": "상태, 건강 상태; (pl.) 상황"}, {"id": 724, "day": 25, "type": "headword", "word": "disease", "meaning": "질병, 병"}, {"id": 725, "day": 25, "type": "headword", "word": "illness", "meaning": "병, 아픔"}, {"id": 726, "day": 25, "type": "headword", "word": "sore", "meaning": "(상처·염증으로) 아픈"}, {"id": 727, "day": 25, "type": "headword", "word": "painful", "meaning": "고통스러운, 아픈"}, {"id": 728, "day": 25, "type": "headword", "word": "ache", "meaning": "아프다; 아픔"}, {"id": 729, "day": 25, "type": "headword", "word": "headache", "meaning": "두통"}, {"id": 730, "day": 25, "type": "headword", "word": "stomachache", "meaning": "복통, 위통"}, {"id": 731, "day": 25, "type": "headword", "word": "fever", "meaning": "열; 발열"}, {"id": 732, "day": 25, "type": "headword", "word": "blind", "meaning": "눈이 먼, 시각장애가 있는"}, {"id": 733, "day": 25, "type": "headword", "word": "deaf", "meaning": "귀가 먼, 청각장애가 있는"}, {"id": 734, "day": 25, "type": "headword", "word": "burn", "meaning": "화상을 입다, (불에) 타다; 태우다"}, {"id": 735, "day": 25, "type": "headword", "word": "wound", "meaning": "부상을 입히다; 상처, 부상"}, {"id": 736, "day": 25, "type": "headword", "word": "cancer", "meaning": "암"}, {"id": 737, "day": 25, "type": "headword", "word": "sneeze", "meaning": "재채기하다"}, {"id": 738, "day": 25, "type": "headword", "word": "symptom", "meaning": "증상; 징후"}, {"id": 739, "day": 25, "type": "headword", "word": "suffer", "meaning": "(질병을) 앓다, (고통을) 겪다"}, {"id": 740, "day": 25, "type": "headword", "word": "poison", "meaning": "독, 독약"}, {"id": 741, "day": 25, "type": "headword", "word": "toxic", "meaning": "유독성의"}, {"id": 742, "day": 25, "type": "headword", "word": "medicine", "meaning": "약; 의학"}, {"id": 743, "day": 25, "type": "headword", "word": "pill", "meaning": "알약"}, {"id": 744, "day": 25, "type": "headword", "word": "digest", "meaning": "소화하다"}, {"id": 745, "day": 25, "type": "headword", "word": "patient", "meaning": "환자; 참을성 있는"}, {"id": 746, "day": 25, "type": "headword", "word": "clinic", "meaning": "(전문) 병원; 진료; 치료소"}, {"id": 747, "day": 25, "type": "headword", "word": "examine", "meaning": "진찰하다; 조사하다"}, {"id": 748, "day": 25, "type": "headword", "word": "care", "meaning": "돌봄; 주의; 상관하다"}, {"id": 749, "day": 25, "type": "headword", "word": "treat", "meaning": "치료하다; 대하다; 대접하다"}, {"id": 750, "day": 25, "type": "headword", "word": "cure", "meaning": "치료하다; 치료법"}, {"id": 751, "day": 26, "type": "headword", "word": "pain", "meaning": "통증, 고통"}, {"id": 752, "day": 26, "type": "headword", "word": "scream", "meaning": "비명; 비명을 지르다"}, {"id": 753, "day": 26, "type": "headword", "word": "accident", "meaning": "사고"}, {"id": 754, "day": 26, "type": "headword", "word": "hammer", "meaning": "망치"}, {"id": 755, "day": 26, "type": "headword", "word": "damage", "meaning": "손상을 주다; 손실, 피해"}, {"id": 756, "day": 26, "type": "headword", "word": "injure", "meaning": "부상을 입히다"}, {"id": 757, "day": 26, "type": "headword", "word": "crack", "meaning": "금; 갈라지다"}, {"id": 758, "day": 26, "type": "headword", "word": "slippery", "meaning": "미끄러운"}, {"id": 759, "day": 26, "type": "headword", "word": "ladder", "meaning": "사다리"}, {"id": 760, "day": 26, "type": "headword", "word": "rescue", "meaning": "구조하다; 구조"}, {"id": 761, "day": 26, "type": "headword", "word": "risk", "meaning": "위험"}, {"id": 762, "day": 26, "type": "headword", "word": "glue", "meaning": "접착제"}, {"id": 763, "day": 26, "type": "headword", "word": "crash", "meaning": "충돌, 추락 (사고); 충돌하다"}, {"id": 764, "day": 26, "type": "headword", "word": "hurt", "meaning": "다치게 하다; 아프다"}, {"id": 765, "day": 26, "type": "headword", "word": "urgent", "meaning": "긴급한; 다급한"}, {"id": 766, "day": 26, "type": "headword", "word": "sink", "meaning": "가라앉다"}, {"id": 767, "day": 26, "type": "headword", "word": "bulb", "meaning": "전구"}, {"id": 768, "day": 26, "type": "headword", "word": "harm", "meaning": "피해; 해를 끼치다"}, {"id": 769, "day": 26, "type": "headword", "word": "fault", "meaning": "잘못, 책임; 단점"}, {"id": 770, "day": 26, "type": "headword", "word": "blood", "meaning": "혈액, 피"}, {"id": 771, "day": 26, "type": "headword", "word": "iron", "meaning": "다리미; 철"}, {"id": 772, "day": 26, "type": "headword", "word": "cautious", "meaning": "조심스러운, 신중한"}, {"id": 773, "day": 26, "type": "headword", "word": "severe", "meaning": "심각한, 극심한"}, {"id": 774, "day": 26, "type": "headword", "word": "dangerous", "meaning": "위험한"}, {"id": 775, "day": 26, "type": "headword", "word": "recover", "meaning": "회복하다; 복구되다"}, {"id": 776, "day": 26, "type": "headword", "word": "emergency", "meaning": "비상"}, {"id": 777, "day": 26, "type": "headword", "word": "unexpected", "meaning": "예기치 않은, 예상 밖의"}, {"id": 778, "day": 26, "type": "headword", "word": "safety", "meaning": "안전, 안전성"}, {"id": 779, "day": 26, "type": "headword", "word": "mop", "meaning": "대걸레로 닦다; 대걸레"}, {"id": 780, "day": 26, "type": "headword", "word": "panic", "meaning": "극심한 공포를 느끼다; 공포, 공황"}, {"id": 781, "day": 27, "type": "headword", "word": "crow", "meaning": "까마귀; (수탉이) 울다"}, {"id": 782, "day": 27, "type": "headword", "word": "whale", "meaning": "고래"}, {"id": 783, "day": 27, "type": "headword", "word": "insect", "meaning": "곤충"}, {"id": 784, "day": 27, "type": "headword", "word": "lay", "meaning": "(알을) 낳다; 놓다"}, {"id": 785, "day": 27, "type": "headword", "word": "feather", "meaning": "(새의) 털, 깃털"}, {"id": 786, "day": 27, "type": "headword", "word": "goat", "meaning": "염소"}, {"id": 787, "day": 27, "type": "headword", "word": "feed", "meaning": "밥을 먹이다, 먹이를 주다"}, {"id": 788, "day": 27, "type": "headword", "word": "peacock", "meaning": "공작"}, {"id": 789, "day": 27, "type": "headword", "word": "wing", "meaning": "날개"}, {"id": 790, "day": 27, "type": "headword", "word": "parrot", "meaning": "앵무새"}, {"id": 791, "day": 27, "type": "headword", "word": "female", "meaning": "암컷의; 여성의; 암컷; 여성"}, {"id": 792, "day": 27, "type": "headword", "word": "snake", "meaning": "뱀"}, {"id": 793, "day": 27, "type": "headword", "word": "spider", "meaning": "거미"}, {"id": 794, "day": 27, "type": "headword", "word": "wild", "meaning": "야생의"}, {"id": 795, "day": 27, "type": "headword", "word": "migrate", "meaning": "이동하다; 이주하다"}, {"id": 796, "day": 27, "type": "headword", "word": "male", "meaning": "수컷의; 남성의; 수컷; 남성"}, {"id": 797, "day": 27, "type": "headword", "word": "hen", "meaning": "암탉"}, {"id": 798, "day": 27, "type": "headword", "word": "rooster", "meaning": "수탉"}, {"id": 799, "day": 27, "type": "headword", "word": "beetle", "meaning": "딱정벌레"}, {"id": 800, "day": 27, "type": "headword", "word": "seal", "meaning": "바다표범"}, {"id": 801, "day": 27, "type": "headword", "word": "creature", "meaning": "생물"}, {"id": 802, "day": 27, "type": "headword", "word": "beast", "meaning": "짐승"}, {"id": 803, "day": 27, "type": "headword", "word": "octopus", "meaning": "문어"}, {"id": 804, "day": 27, "type": "headword", "word": "dinosaur", "meaning": "공룡"}, {"id": 805, "day": 27, "type": "headword", "word": "hatch", "meaning": "부화하다"}, {"id": 806, "day": 27, "type": "headword", "word": "leopard", "meaning": "표범"}, {"id": 807, "day": 27, "type": "headword", "word": "lizard", "meaning": "도마뱀"}, {"id": 808, "day": 27, "type": "headword", "word": "giraffe", "meaning": "기린"}, {"id": 809, "day": 27, "type": "headword", "word": "mosquito", "meaning": "모기"}, {"id": 810, "day": 27, "type": "headword", "word": "nest", "meaning": "둥지"}, {"id": 811, "day": 28, "type": "headword", "word": "nature", "meaning": "자연; 천성"}, {"id": 812, "day": 28, "type": "headword", "word": "stone", "meaning": "돌"}, {"id": 813, "day": 28, "type": "headword", "word": "ocean", "meaning": "바다, 대양"}, {"id": 814, "day": 28, "type": "headword", "word": "island", "meaning": "섬"}, {"id": 815, "day": 28, "type": "headword", "word": "square", "meaning": "광장; 정사각형; 정사각형의"}, {"id": 816, "day": 28, "type": "headword", "word": "cliff", "meaning": "절벽"}, {"id": 817, "day": 28, "type": "headword", "word": "forest", "meaning": "숲"}, {"id": 818, "day": 28, "type": "headword", "word": "desert", "meaning": "사막"}, {"id": 819, "day": 28, "type": "headword", "word": "local", "meaning": "지역의, 현지의"}, {"id": 820, "day": 28, "type": "headword", "word": "sand", "meaning": "모래"}, {"id": 821, "day": 28, "type": "headword", "word": "hometown", "meaning": "고향"}, {"id": 822, "day": 28, "type": "headword", "word": "wave", "meaning": "파도; (손·팔을) 흔들다"}, {"id": 823, "day": 28, "type": "headword", "word": "flat", "meaning": "평원, 평지; 평평한; 납작한"}, {"id": 824, "day": 28, "type": "headword", "word": "cave", "meaning": "동굴"}, {"id": 825, "day": 28, "type": "headword", "word": "area", "meaning": "지역; 구역; 구분"}, {"id": 826, "day": 28, "type": "headword", "word": "region", "meaning": "지방, 지역"}, {"id": 827, "day": 28, "type": "headword", "word": "remain", "meaning": "남아 있다; 계속 ~이다"}, {"id": 828, "day": 28, "type": "headword", "word": "waterfall", "meaning": "폭포"}, {"id": 829, "day": 28, "type": "headword", "word": "surface", "meaning": "표면; 지면, 수면"}, {"id": 830, "day": 28, "type": "headword", "word": "coast", "meaning": "해안"}, {"id": 831, "day": 28, "type": "headword", "word": "shore", "meaning": "해안; 물가"}, {"id": 832, "day": 28, "type": "headword", "word": "zone", "meaning": "구역, 지역"}, {"id": 833, "day": 28, "type": "headword", "word": "shape", "meaning": "모양, 형태; 모양으로 만들다"}, {"id": 834, "day": 28, "type": "headword", "word": "peak", "meaning": "(산의) 봉우리"}, {"id": 835, "day": 28, "type": "headword", "word": "bay", "meaning": "만(灣)"}, {"id": 836, "day": 28, "type": "headword", "word": "abundant", "meaning": "풍부한"}, {"id": 837, "day": 28, "type": "headword", "word": "continent", "meaning": "대륙"}, {"id": 838, "day": 28, "type": "headword", "word": "harbor", "meaning": "항구"}, {"id": 839, "day": 28, "type": "headword", "word": "mine", "meaning": "광산; 채굴하다"}, {"id": 840, "day": 28, "type": "headword", "word": "rural", "meaning": "시골의, 지방의"}, {"id": 841, "day": 29, "type": "headword", "word": "cold", "meaning": "추운, 차가운; 냉담한; 추위; 감기"}, {"id": 842, "day": 29, "type": "headword", "word": "rainfall", "meaning": "강우, 강우량"}, {"id": 843, "day": 29, "type": "headword", "word": "blow", "meaning": "(바람이) 불다; (입으로) 불다"}, {"id": 844, "day": 29, "type": "headword", "word": "freeze", "meaning": "얼다; 얼리다"}, {"id": 845, "day": 29, "type": "headword", "word": "foggy", "meaning": "안개가 낀"}, {"id": 846, "day": 29, "type": "headword", "word": "heat", "meaning": "열기, 열; 뜨겁게 만들다"}, {"id": 847, "day": 29, "type": "headword", "word": "shine", "meaning": "빛나다; 비추다"}, {"id": 848, "day": 29, "type": "headword", "word": "prevent", "meaning": "막다, 예방하다"}, {"id": 849, "day": 29, "type": "headword", "word": "forecast", "meaning": "예측, 예보; 예측하다, 예보하다"}, {"id": 850, "day": 29, "type": "headword", "word": "hot", "meaning": "더운, 뜨거운; (맛이) 매운"}, {"id": 851, "day": 29, "type": "headword", "word": "harsh", "meaning": "혹독한; 냉혹한"}, {"id": 852, "day": 29, "type": "headword", "word": "breeze", "meaning": "미풍, 산들바람"}, {"id": 853, "day": 29, "type": "headword", "word": "flash", "meaning": "섬광, 번쩍임; 번쩍이다"}, {"id": 854, "day": 29, "type": "headword", "word": "expect", "meaning": "예상하다, 기대하다"}, {"id": 855, "day": 29, "type": "headword", "word": "predict", "meaning": "예측하다"}, {"id": 856, "day": 29, "type": "headword", "word": "temperature", "meaning": "온도, 기온; 체온"}, {"id": 857, "day": 29, "type": "headword", "word": "climate", "meaning": "기후"}, {"id": 858, "day": 29, "type": "headword", "word": "shower", "meaning": "소나기; 샤워"}, {"id": 859, "day": 29, "type": "headword", "word": "lightning", "meaning": "번개"}, {"id": 860, "day": 29, "type": "headword", "word": "thunder", "meaning": "천둥"}, {"id": 861, "day": 29, "type": "headword", "word": "perfect", "meaning": "완벽한"}, {"id": 862, "day": 29, "type": "headword", "word": "blizzard", "meaning": "눈보라"}, {"id": 863, "day": 29, "type": "headword", "word": "regular", "meaning": "규칙적인, 정기적인"}, {"id": 864, "day": 29, "type": "headword", "word": "drought", "meaning": "가뭄"}, {"id": 865, "day": 29, "type": "headword", "word": "humid", "meaning": "습한"}, {"id": 866, "day": 29, "type": "headword", "word": "raindrop", "meaning": "빗방울"}, {"id": 867, "day": 29, "type": "headword", "word": "snowy", "meaning": "눈에 덮인"}, {"id": 868, "day": 29, "type": "headword", "word": "sticky", "meaning": "끈적거리는"}, {"id": 869, "day": 29, "type": "headword", "word": "sunlight", "meaning": "햇빛"}, {"id": 870, "day": 29, "type": "headword", "word": "windy", "meaning": "바람이 많이 부는"}, {"id": 871, "day": 30, "type": "headword", "word": "plant", "meaning": "식물; 공장; 심다"}, {"id": 872, "day": 30, "type": "headword", "word": "vegetable", "meaning": "채소"}, {"id": 873, "day": 30, "type": "headword", "word": "grain", "meaning": "곡물"}, {"id": 874, "day": 30, "type": "headword", "word": "ground", "meaning": "땅; 땅바닥"}, {"id": 875, "day": 30, "type": "headword", "word": "seed", "meaning": "씨앗, 씨"}, {"id": 876, "day": 30, "type": "headword", "word": "bean", "meaning": "콩"}, {"id": 877, "day": 30, "type": "headword", "word": "bamboo", "meaning": "대나무"}, {"id": 878, "day": 30, "type": "headword", "word": "bloom", "meaning": "꽃이 피다; 꽃; 개화"}, {"id": 879, "day": 30, "type": "headword", "word": "root", "meaning": "(식물의) 뿌리; 근원, 핵심"}, {"id": 880, "day": 30, "type": "headword", "word": "stick", "meaning": "나뭇가지; 찌르다; 붙이다"}, {"id": 881, "day": 30, "type": "headword", "word": "mushroom", "meaning": "버섯"}, {"id": 882, "day": 30, "type": "headword", "word": "cactus", "meaning": "선인장"}, {"id": 883, "day": 30, "type": "headword", "word": "branch", "meaning": "나뭇가지; 지점, 분점"}, {"id": 884, "day": 30, "type": "headword", "word": "bud", "meaning": "꽃봉오리; 싹"}, {"id": 885, "day": 30, "type": "headword", "word": "bush", "meaning": "덤불, 관목"}, {"id": 886, "day": 30, "type": "headword", "word": "cabbage", "meaning": "양배추"}, {"id": 887, "day": 30, "type": "headword", "word": "cucumber", "meaning": "오이"}, {"id": 888, "day": 30, "type": "headword", "word": "hay", "meaning": "건초"}, {"id": 889, "day": 30, "type": "headword", "word": "grocery", "meaning": "식료품 잡화점"}, {"id": 890, "day": 30, "type": "headword", "word": "weed", "meaning": "잡초"}, {"id": 891, "day": 30, "type": "headword", "word": "tool", "meaning": "연장, 도구"}, {"id": 892, "day": 30, "type": "headword", "word": "dig", "meaning": "(구멍 등을) 파다"}, {"id": 893, "day": 30, "type": "headword", "word": "tap", "meaning": "수도꼭지; 두드리기; 톡톡 두드리다"}, {"id": 894, "day": 30, "type": "headword", "word": "poisonous", "meaning": "독성이 있는"}, {"id": 895, "day": 30, "type": "headword", "word": "crop", "meaning": "농작물; 수확량"}, {"id": 896, "day": 30, "type": "headword", "word": "harvest", "meaning": "수확하다; 수확(기)"}, {"id": 897, "day": 30, "type": "headword", "word": "barn", "meaning": "헛간, 곳간"}, {"id": 898, "day": 30, "type": "headword", "word": "greenhouse", "meaning": "온실"}, {"id": 899, "day": 30, "type": "headword", "word": "sweep", "meaning": "쓸다, 청소하다"}, {"id": 900, "day": 30, "type": "headword", "word": "output", "meaning": "생산량"}];
+
+    let selectedDays = [1],
+        type = 'all',
+        mode = 'study',
+        bookmarks = JSON.parse(localStorage.getItem('voca-visang-bookmarks') || '[]'),
+        memory = JSON.parse(localStorage.getItem('voca-visang-memory') || '{}'),
+        studyFilter = 'all',
+        testMode = 'multiple',
+        testSource = 'all',
+        mcWrongRaw = JSON.parse(localStorage.getItem('voca-visang-mc-wrong') || '{}'),
+        mcWrong = Array.isArray(mcWrongRaw) ? Object.fromEntries(mcWrongRaw.map(id => [id, 1])) : mcWrongRaw,
+        mcChoices = {},
+        mcType = {},
+        mcAnswers = {},
+        revealed = [],
+        testWords = [],
+        graded = {},
+        answersShown = false,
+        studentName = '';
+    
+    const CIRCLE = ['①', '②', '③', '④'];
+    const MAX_DAY = Math.max(...WORDS.map(w => w.day));
+    // 실전 테스트: en_to_ko = 영단어 보고 뜻 고르기, ko_to_en = 뜻 보고 영단어 고르기
+    const answerOf = w => mcType[w.id] === 'ko_to_en' ? w.word : w.meaning;
+    const promptOf = w => mcType[w.id] === 'ko_to_en' ? w.meaning : w.word;
+    
+    bookmarks = WORDS.filter(w => memory[w.id] === 'unknown' || memory[w.id] === 'unsure' || (mcWrong[w.id] || 0) > 0 || bookmarks.includes(w.id)).map(w => w.id);
+    localStorage.setItem('voca-visang-bookmarks', JSON.stringify(bookmarks));
+    localStorage.setItem('voca-visang-mc-wrong', JSON.stringify(mcWrong));
+    localStorage.setItem('voca-visang-memory', JSON.stringify(memory));
+    
+    const $ = s => document.querySelector(s);
+    const esc = s => String(s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+    
+    function selected() {
+        return WORDS.filter(w => selectedDays.includes(w.day) && (type === 'all' || w.type === type));
+    }
+    
+    function filtered() {
+        const q = $('#search').value.toLowerCase();
+        return selected().filter(w => !q || (w.word + ' ' + w.meaning).toLowerCase().includes(q));
+    }
+    
+    function testPool() {
+        const base = selected();
+        if (testSource === 'review')
+            return base.filter(w => bookmarks.includes(w.id) || memory[w.id] === 'unknown' || memory[w.id] === 'unsure' || (mcWrong[w.id] || 0) > 0);
+        if (testSource === 'mcWrong')
+            return base.filter(w => (mcWrong[w.id] || 0) > 0);
+        return base;
+    }
+    
+    function mixed(a) {
+        const x = a.slice();
+        for (let i = x.length - 1; i > 0; i--) {
+            const j = Math.floor(Math.random() * (i + 1));
+            [x[i], x[j]] = [x[j], x[i]];
+        }
+        return x;
+    }
+    
+    function renderDays() {
+        let h = '';
+        for (let d = 1; d <= MAX_DAY; d++) {
+            h += `<button data-day="${d}" aria-pressed="${selectedDays.includes(d)}" class="${selectedDays.includes(d) ? 'on' : ''}"><small>DAY</small>${d}</button>`;
+        }
+        $('#days').innerHTML = h;
+        $('#selection-total').textContent = `${selectedDays.length}개 Day 선택됨 (총 ${selected().length}단어)`;
+        
+        let daysText = selectedDays.length > 0 ? selectedDays.join(', ') : '없음';
+        if (selectedDays.length > 7) {
+            daysText = selectedDays.slice(0, 6).join(', ') + '... 등 ' + selectedDays.length + '개';
+        }
+        $('#selection-days').textContent = selectedDays.length > 0 ? `선택된 DAY: ${daysText}` : '버튼을 눌러 학습 범위를 선택하세요.';
+    }
+    
+    function renderCards() {
+        const list = mode === 'bookmarks' ? WORDS.filter(w => bookmarks.includes(w.id)) : filtered().filter(w => studyFilter === 'all' || memory[w.id] === studyFilter);
+        $('#cards').innerHTML = list.length ? list.map((w, i) => `
+            <article class="card">
+                <span class="num">${String(i + 1).padStart(2, '0')}</span>
+                <div>
+                    <div class="meta">
+                        <span>DAY ${w.day}</span>
+                        <span class="headword">비상 보카픽</span>
+                        ${mcWrong[w.id] ? `<span class="wrong-count">복습 어휘 ${mcWrong[w.id]}회</span>` : ''}
+                    </div>
+                    <h3>${esc(w.word)}</h3>
+                    <span class="print-meaning">${esc(w.meaning)}</span>
+                    <button class="meaning" data-reveal="${w.id}">${revealed.includes(w.id) ? esc(w.meaning) : '정답을 보려면 여기를 클릭하세요'}</button>
+                    <div class="memory-buttons">
+                        <button class="unknown ${memory[w.id] === 'unknown' ? 'on' : ''}" data-memory="unknown" data-id="${w.id}">아직 몰라요</button>
+                        <button class="unsure ${memory[w.id] === 'unsure' ? 'on' : ''}" data-memory="unsure" data-id="${w.id}">헷갈려요</button>
+                        <button class="known ${memory[w.id] === 'known' ? 'on' : ''}" data-memory="known" data-id="${w.id}">완벽히 외웠어요</button>
+                    </div>
+                </div>
+                <button class="star ${bookmarks.includes(w.id) ? 'on' : ''}" data-star="${w.id}">★</button>
+            </article>`).join('') : 
+            `<div class="empty" style="padding: 60px 20px;">
+        <div style="font-size:45px; margin-bottom:15px;">${mode === 'bookmarks' ? '💡' : '🍃'}</div>
+        <strong style="color:var(--brand-blue); font-size:18px;">${mode === 'bookmarks' ? '나만의 단어장에 저장된 단어가 없습니다.' : '선택된 범위에 해당하는 단어가 없습니다.'}</strong>
+        <p style="margin-top:10px; font-size:14px; font-weight:500; color:var(--muted); line-height:1.5;">${mode === 'bookmarks' ? '학습 화면에서 우측의 별(★)을 누르거나<br>테스트 중 오답이 발생하면 이곳에 자동으로 추가됩니다.' : '다른 Day를 선택하거나 검색어를 변경해 보세요.'}</p>
+    </div>`;
+        
+        $('#bookmark-count').textContent = bookmarks.length;
+        $('#mc-wrong-count').textContent = '복습 어휘 ' + Object.keys(mcWrong).length;
+        ['unknown', 'unsure', 'known'].forEach(v => $('#' + v + '-count').textContent = (mode === 'bookmarks' ? list : WORDS).filter(w => memory[w.id] === v).length);
+        $('#study-print-head').innerHTML = paperHead(mode === 'bookmarks' ? '나만의 단어장' : 'WORD LIST', `${dayRange(list)} · ${list.length}단어`, null);
+    }
+    
+    function updateRatioInputs() {
+        const total = Number($('#test-count').value) || 0, half = Math.floor(total / 2);
+        $('#en-ko-count').value = half;
+        $('#ko-en-count').value = total - half;
+    }
+
+    function syncTestSettings() {
+        const count = testPool().length;
+        $('#selected-count').textContent = `출제 가능 단어: 총 ${count}개`;
+        
+        // 항상 선택된 풀의 전체 단어 개수로 자동 설정
+        $('#test-count').value = count;
+        updateRatioInputs();
+        
+        $('#print-test').disabled = !count;
+        if (mode === 'test') createTest();
+    }
+    
+    function updateProgress() {
+        const total = testWords.length;
+        const done = Object.keys(mcAnswers).length;
+        if (testMode !== 'writing' && total > 0) {
+            $('#progress-container').hidden = false;
+            const pct = Math.round((done / total) * 100);
+            $('#progress-fill').style.width = pct + '%';
+            $('#progress-text').textContent = `${done} / ${total} 완료 (${pct}%)`;
+        } else {
+            $('#progress-container').hidden = true;
+        }
+    }
+    
+    function createTest() {
+        const pool = mixed(testPool());
+        const v = Math.max(1, Number($('#test-count').value) || 1);
+        testWords = pool.slice(0, Math.min(v, pool.length)); // 객관식·주관식 모두 랜덤 순서로 출제
+        graded = {};
+        mcAnswers = {};
+        mcChoices = {};
+        mcType = {};
+        const n = testWords.length,
+              enKo = testMode === 'practical' ? Math.min(n, Math.max(0, Number($('#en-ko-count').value) || 0)) : n,
+              types = mixed(Array.from({ length: n }, (_, i) => i < enKo ? 'en_to_ko' : 'ko_to_en'));
+        testWords.forEach((w, i) => {
+            mcType[w.id] = types[i];
+            const key = types[i] === 'en_to_ko' ? 'meaning' : 'word',
+                  ok = x => x.id !== w.id && x.meaning !== w.meaning && x.word !== w.word,
+                  uniq = list => [...new Map(list.map(x => [x[key], x])).values()];
+            let source = uniq(selected().filter(ok));
+            if (source.length < 3) source = uniq(WORDS.filter(ok));
+            mcChoices[w.id] = mixed([w[key], ...mixed(source).slice(0, 3).map(x => x[key])]);
+        });
+        answersShown = false;
+        $('#show-answers').textContent = '정답 화면에서 바로 확인하기';
+        $('#score').hidden = true;
+        $('#retry-wrong').disabled = true;
+        
+        renderPapers();
+        renderMc();
+        updateProgress();
+    }
+    
+    function dayRange(words) {
+        const days = [...new Set(words.map(w => w.day))].sort((a, b) => a - b);
+        if (!days.length) return '출제 범위 없음';
+        const contiguous = days[days.length - 1] - days[0] === days.length - 1;
+        if (days.length === 1) return `DAY ${days[0]}`;
+        if (contiguous) return `DAY ${days[0]}–${days[days.length - 1]}`;
+        return days.length > 8 ? `DAY ${days.slice(0, 6).join(', ')} 외 ${days.length - 6}개` : `DAY ${days.join(', ')}`;
+    }
+
+    function paperHead(title, meta, withScore, total) {
+        return `
+            <header class="paper-head">
+                <div>
+                    <p class="ph-brand">에이스 영어학원 · 비상 보카픽 중등 수능 실력</p>
+                    <h2>${title}</h2>
+                    <p class="ph-meta">${meta}</p>
+                </div>
+                <div class="ph-fields">
+                    ${withScore === null ? '' : `<label class="ph-field"><span>이름</span><input type="text" class="name-input" placeholder="이름 입력" autocomplete="off" value="${esc(studentName)}"></label>`}
+                    ${withScore ? `<div class="ph-field"><span>점수</span><i class="line"></i><span>/ ${total}</span></div>` : ''}
+                </div>
+            </header>`;
+    }
+
+    function renderPapers() {
+        const total = testWords.length,
+              typeText = testSource === 'review' ? '나만의 단어장' : testSource === 'mcWrong' ? '복습 어휘' : '선택 범위 전체',
+              meta = `${dayRange(testWords)} · ${typeText} · 총 ${total}문항`;
+
+        $('#writing-head').innerHTML = paperHead('VOCABULARY TEST <small>주관식</small>', meta, true, total);
+        $('#test-list').innerHTML = testWords.map((w, i) => `
+            <li>
+                <span class="q-no">${i + 1}</span>
+                <div class="q-body">
+                    <strong>${esc(w.word)}</strong>
+                    <textarea aria-label="${esc(w.word)} 뜻 입력" placeholder="여기에 뜻을 적어보세요"></textarea>
+                    <div class="web-answer" data-answer="${w.id}" ${answersShown ? '' : 'hidden'}>
+                        <p>정답: ${esc(w.meaning)}</p>
+                        <div class="grade">
+                            <button class="correct" data-grade="correct" data-id="${w.id}">맞았음</button>
+                            <button class="wrong" data-grade="wrong" data-id="${w.id}">틀렸음</button>
+                        </div>
+                    </div>
+                </div>
+            </li>`).join('');
+        $('#answer-head').innerHTML = paperHead('정답지 <small>ANSWER KEY</small>', meta, null);
+        $('#answer-list').innerHTML = testWords.map((w, i) => `
+            <li>
+                <span class="q-no">${i + 1}</span>
+                <div><strong>${esc(w.word)}</strong><span class="mean">${esc(w.meaning)}</span></div>
+            </li>`).join('');
+
+        $('#mc-head').innerHTML = paperHead(`VOCABULARY TEST <small>${testMode === 'practical' ? '실전' : '객관식'}</small>`, meta, true, total);
+        $('#mc-list').innerHTML = testWords.map((w, i) => `
+            <li>
+                <span class="q-no">${i + 1}</span>
+                <div class="q-body">
+                    <strong>${esc(promptOf(w))}</strong>
+                    <div class="opts">${(mcChoices[w.id] || []).map((c, j) => `<span><i>${CIRCLE[j]}</i>${esc(c)}</span>`).join('')}</div>
+                </div>
+            </li>`).join('');
+        $('#mc-key-head').innerHTML = paperHead(`${testMode === 'practical' ? '실전' : '객관식'} 정답지 <small>ANSWER KEY</small>`, meta, null);
+        $('#mc-key').innerHTML = testWords.map((w, i) => `
+            <li><span class="q-no">${i + 1}</span><b>${CIRCLE[(mcChoices[w.id] || []).indexOf(answerOf(w))] || '-'}</b><span class="w">${esc(w.word)}</span></li>`).join('');
+    }
+
+    function renderMc() {
+        if (!testWords.length) {
+            $('#mc-quiz').innerHTML = '<div class="empty">선택한 범위에 출제할 단어가 없습니다.</div>';
+            return;
+        }
+        $('#mc-quiz').innerHTML = testWords.map((w, i) => {
+            const picked = mcAnswers[w.id];
+            const target = answerOf(w), isCorrect = picked === target;
+            return `
+            <article class="mc-question">
+                <div class="mc-number">${i + 1}</div>
+                <div>
+                    <span class="mc-meta">DAY ${w.day} · 비상 보카픽${testMode === 'practical' ? (mcType[w.id] === 'ko_to_en' ? ' · 단어 찾기' : ' · 뜻 찾기') : ''}</span>
+                    <h3>${esc(promptOf(w))}</h3>
+                    <div class="mc-options">
+                        ${(mcChoices[w.id] || []).map((choice, j) => `
+                        <button data-mc-id="${w.id}" data-choice="${j}" ${picked ? 'disabled' : ''} class="${picked && choice === target ? 'correct' : picked === choice && choice !== target ? 'wrong' : ''}">
+                            <b>${j + 1}</b>${esc(choice)}
+                        </button>`).join('')}
+                    </div>
+                    ${picked ? `<p class="mc-result ${isCorrect ? 'correct' : 'wrong'}">${isCorrect ? '정답입니다!' : '오답입니다. 정답: ' + esc(target)}</p>` : ''}
+                </div>
+            </article>`;
+        }).join('');
+        
+        const done = Object.keys(mcAnswers).length;
+        if (done) {
+            const correctCount = testWords.filter(w => mcAnswers[w.id] === answerOf(w)).length,
+                  finished = done === testWords.length;
+            $('#mc-quiz').innerHTML += `<div class="mc-score">${finished ? '풀이 완료!' : `${done} / ${testWords.length} 풀이 중`} &nbsp;|&nbsp; 정답 ${correctCount}개 · 오답 ${done - correctCount}개${finished ? ' <button data-mc-retry>새로 섞어 다시 풀기</button>' : ' (오답은 나만의 단어장에 자동 저장)'}</div>`;
+        }
+    }
+    
+    // Event Listeners
+    $('#days').onclick = e => {
+        const b = e.target.closest('[data-day]');
+        if (!b) return;
+        const d = Number(b.dataset.day);
+        selectedDays = selectedDays.includes(d) ? (selectedDays.length === 1 ? selectedDays : selectedDays.filter(x => x !== d)) : selectedDays.concat(d).sort((a, b) => a - b);
+        renderDays();
+        renderCards();
+        syncTestSettings();
+    };
+    
+    $('#all-days').onclick = () => {
+        selectedDays = Array.from({ length: MAX_DAY }, (_, i) => i + 1);
+        renderDays();
+        renderCards();
+        syncTestSettings();
+    };
+
+    $('#clear-days').onclick = () => {
+        selectedDays = [];
+        renderDays();
+        renderCards();
+        syncTestSettings();
+    };
+    
+    $('#search').oninput = renderCards;
+    
+    $('#cards').onclick = e => {
+        const r = e.target.closest('[data-reveal]'),
+              s = e.target.closest('[data-star]'),
+              m = e.target.closest('[data-memory]');
+              
+        if (r) {
+            const id = Number(r.dataset.reveal);
+            revealed = revealed.includes(id) ? revealed.filter(x => x !== id) : revealed.concat(id);
+            renderCards();
+        }
+        
+        if (s) {
+            const id = Number(s.dataset.star);
+            if (bookmarks.includes(id)) {
+                bookmarks = bookmarks.filter(x => x !== id);
+                delete memory[id];
+                delete mcWrong[id];
+            } else {
+                bookmarks.push(id);
+            }
+            localStorage.setItem('voca-visang-bookmarks', JSON.stringify(bookmarks));
+            localStorage.setItem('voca-visang-memory', JSON.stringify(memory));
+            localStorage.setItem('voca-visang-mc-wrong', JSON.stringify(mcWrong));
+            renderCards();
+        }
+        
+        if (m) {
+            const id = Number(m.dataset.id),
+                  status = m.dataset.memory;
+            memory[id] = status;
+            if (status === 'unknown' || status === 'unsure') {
+                if (!bookmarks.includes(id)) bookmarks.push(id);
+            } else {
+                bookmarks = bookmarks.filter(x => x !== id);
+                delete mcWrong[id];
+            }
+            localStorage.setItem('voca-visang-memory', JSON.stringify(memory));
+            localStorage.setItem('voca-visang-bookmarks', JSON.stringify(bookmarks));
+            localStorage.setItem('voca-visang-mc-wrong', JSON.stringify(mcWrong));
+            renderCards();
+        }
+    };
+    
+    document.querySelectorAll('[data-mode]').forEach(b => b.onclick = () => {
+        mode = b.dataset.mode;
+        document.body.dataset.mode = mode;
+        document.querySelectorAll('[data-mode]').forEach(x => x.classList.toggle('active', x === b));
+        
+        $('#study').hidden = mode === 'test';
+        $('#test').hidden = mode !== 'test';
+        
+        $('#study-heading').textContent = mode === 'bookmarks' ? '나만의 단어장' : '단어 학습';
+        $('#study-guide').textContent = mode === 'bookmarks' ? '내가 모르는 단어와 오답 어휘가 모여있는 공간입니다.' : '우측의 별(★)을 누르면 나만의 단어장에 저장됩니다.';
+        
+        if (mode === 'bookmarks') {
+            document.querySelector('.sidebar').hidden = true;
+            $('#quick-test-btn').hidden = false;
+        } else {
+            document.querySelector('.sidebar').hidden = false;
+            $('#quick-test-btn').hidden = true;
+        }
+
+        if (mode === 'test') {
+            syncTestSettings();
+        } else {
+            $('#progress-container').hidden = true;
+            renderCards();
+        }
+    });
+    
+    $('#quick-test-btn').onclick = () => {
+        document.querySelector('[data-mode="test"]').click();
+        $('#test-source').value = 'review';
+        testSource = 'review';
+        syncTestSettings();
+    };
+    
+    $('#test-count').oninput = () => { if (mode === 'test') createTest(); };
+    $('#shuffle-test').onclick = () => createTest();
+    $('#test-count').addEventListener('input', updateRatioInputs, true);
+    ['en-ko-count', 'ko-en-count'].forEach(id => $('#' + id).oninput = e => {
+        const total = Number($('#test-count').value) || 0,
+              val = Math.min(total, Math.max(0, Number(e.target.value) || 0));
+        e.target.value = val;
+        const other = id === 'en-ko-count' ? 'ko-en-count' : 'en-ko-count';
+        $('#' + other).value = total - val;
+        if (mode === 'test') createTest();
+    });
+    $('#test-source').onchange = e => { testSource = e.target.value; syncTestSettings(); };
+    
+    const MODE_TEXT = {
+        multiple: ['4지선다 객관식', '영단어를 보고 알맞은 뜻을 선택하세요. 바로 채점됩니다.', '객관식 시험지 인쇄'],
+        writing: ['주관식 / 시험지 출력', '화면에서 바로 뜻을 적어 채점하거나, 프린트하여 오프라인 시험지로 활용하세요.', '주관식 시험지 인쇄'],
+        practical: ['실전 테스트', '뜻 찾기와 단어 찾기가 섞여서 무작위로 출제됩니다. 비율은 아래에서 바꿀 수 있어요.', '실전 시험지 인쇄']
+    };
+    document.querySelectorAll('[data-test-mode]').forEach(b => b.onclick = () => {
+        testMode = b.dataset.testMode;
+        document.querySelectorAll('[data-test-mode]').forEach(x => x.classList.toggle('on', x === b));
+        const writing = testMode === 'writing';
+
+        $('#writing-area').hidden = !writing;
+        $('#mc-quiz').hidden = writing;
+        $('#practical-settings').hidden = testMode !== 'practical';
+        document.body.dataset.testMode = testMode;
+        [$('#test-heading').textContent, $('#test-description').textContent, $('#print-test').textContent] = MODE_TEXT[testMode];
+        createTest();
+    });
+    
+    $('#mc-quiz').onclick = e => {
+        if (e.target.closest('[data-mc-retry]')) {
+            createTest();
+            $('#test').scrollIntoView({ behavior: 'smooth' });
+            return;
+        }
+        const b = e.target.closest('[data-mc-id]');
+        if (!b) return;
+        const id = Number(b.dataset.mcId);
+        if (mcAnswers[id]) return;
+        
+        const w = testWords.find(x => x.id === id),
+              choice = mcChoices[id][Number(b.dataset.choice)];
+              
+        mcAnswers[id] = choice;
+        
+        if (choice !== answerOf(w)) {
+            mcWrong[id] = (mcWrong[id] || 0) + 1;
+            memory[id] = 'unsure';
+            if (!bookmarks.includes(id)) bookmarks.push(id);
+            
+            localStorage.setItem('voca-visang-mc-wrong', JSON.stringify(mcWrong));
+            localStorage.setItem('voca-visang-memory', JSON.stringify(memory));
+            localStorage.setItem('voca-visang-bookmarks', JSON.stringify(bookmarks));
+            
+            $('#bookmark-count').textContent = bookmarks.length;
+            $('#mc-wrong-count').textContent = '복습 어휘 ' + Object.keys(mcWrong).length;
+            $('#selected-count').textContent = '출제 가능 단어: 총 ' + testPool().length + '개';
+        }
+        renderMc();
+        updateProgress();
+    };
+    
+    $('#memory-filters').onclick = e => {
+        const b = e.target.closest('[data-filter]');
+        if (!b) return;
+        studyFilter = b.dataset.filter;
+        document.querySelectorAll('[data-filter]').forEach(x => x.classList.toggle('on', x === b));
+        renderCards();
+    };
+    
+    $('#show-answers').onclick = () => {
+        answersShown = !answersShown;
+        document.querySelectorAll('[data-answer]').forEach(x => x.hidden = !answersShown);
+        $('#show-answers').textContent = answersShown ? '정답 다시 숨기기' : '정답 화면에서 바로 확인하기';
+    };
+    
+    $('#test-list').onclick = e => {
+        const b = e.target.closest('[data-grade]');
+        if (!b) return;
+        const id = Number(b.dataset.id),
+              correct = b.dataset.grade === 'correct';
+              
+        graded[id] = correct;
+        memory[id] = correct ? 'known' : 'unsure';
+        
+        if (correct) {
+            bookmarks = bookmarks.filter(x => x !== id);
+            delete mcWrong[id];
+        } else if (!bookmarks.includes(id)) {
+            bookmarks.push(id);
+        }
+        
+        localStorage.setItem('voca-visang-memory', JSON.stringify(memory));
+        localStorage.setItem('voca-visang-bookmarks', JSON.stringify(bookmarks));
+        localStorage.setItem('voca-visang-mc-wrong', JSON.stringify(mcWrong));
+        
+        b.parentElement.querySelectorAll('button').forEach(x => x.classList.remove('on'));
+        b.classList.add('on');
+        
+        const vals = Object.values(graded);
+        $('#score').hidden = false;
+        $('#score').textContent = '채점 완료: ' + vals.length + '개 · 정답 ' + vals.filter(Boolean).length + '개';
+        $('#retry-wrong').disabled = !vals.includes(false);
+        $('#bookmark-count').textContent = bookmarks.length;
+    };
+    
+    $('#retry-wrong').onclick = () => {
+        const wrong = testWords.filter(w => graded[w.id] === false);
+        if (!wrong.length) return;
+        
+        testWords = mixed(wrong);
+        graded = {};
+        answersShown = false;
+        renderPapers();
+        $('#show-answers').textContent = '정답 화면에서 바로 확인하기';
+        $('#score').hidden = true;
+        $('#retry-wrong').disabled = true;
+    };
+    
+    
+    document.addEventListener('input', e => {
+        if (e.target.classList.contains('name-input')) {
+            studentName = e.target.value;
+            document.querySelectorAll('.name-input').forEach(input => {
+                if (input !== e.target) input.value = e.target.value;
+            });
+        }
+    });
+
+    // Initialize exactly on load
+
+    document.body.dataset.mode = mode;
+    document.body.dataset.testMode = testMode;
+    renderDays();
+    renderCards();
+    syncTestSettings();
+    </script>
+</body>
+</html>
